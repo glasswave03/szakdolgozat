@@ -25,8 +25,7 @@ func _process(delta: float) -> void:
 		fps_label.text = "FPS: " + str(Engine.get_frames_per_second())
 
 
-func start_match(players: Array[Player]) -> bool:
-	
+func start_match(players: Dictionary[int, Player]) -> bool:
 	match_controller = MatchController.new()
 	add_child(match_controller)
 	var map_scene := match_controller.map_controller.map
@@ -35,23 +34,30 @@ func start_match(players: Array[Player]) -> bool:
 		match_controller.queue_free()
 		return false
 	
-	for i in range(players.size()):
-		players[i].team = i+1 as PlayerManager.Teams
-		players[i].gold = map_scene.settings.starting_gold
+	var counter := 1
+	for player: Player in players.values():
+		player.team = counter as PlayerManager.Teams
+		player.gold = map_scene.settings.starting_gold
+		
+		PlayerManager.add_player(counter, player)
 		
 		for p in range(map_scene.settings.starting_peasants):
 			var peasant := PeasantUnit.create_unit()
-			map_scene.add_child(peasant)
-			peasant.global_position = map_scene.spawn_points[i]
 			var local_pos := map_scene.tilemap.to_local(peasant.global_position)
 			var tile_pos := map_scene.tilemap.local_to_map(local_pos)
-			peasant.setup(tile_pos, match_controller.map_controller)
-			peasant.team = players[i].team
+			
+			peasant.global_position = map_scene.spawn_points[counter-1]
+			peasant.setup(tile_pos, match_controller.map_controller, player)
+			
+			peasant.increment_player_stat()
+			
+			map_scene.add_child(peasant)
 		
-		match_controller.player_manager.add_player(players[i])
+		counter += 1
 	
-	for team in match_controller.player_manager.players.size():
-		print(match_controller.player_manager.get_player_by_team(team).display_name)
+	for player: Player in PlayerManager.players.values():
+		PlayerManager.print_player_stats(player)
+	
 	current_scene = map_scene
 	
 	return true

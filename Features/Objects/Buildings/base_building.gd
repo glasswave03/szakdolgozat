@@ -56,6 +56,15 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 			targeted.emit(self)
 
 
+func increment_player_stat() -> void:
+	if owner_player != null:
+		owner_player.units += 1
+
+
+func decrement_player_stat() -> void:
+	if owner_player != null:
+		owner_player.units -= 1
+
 func has_unit_factory() -> bool:
 	return false
 
@@ -76,9 +85,10 @@ func _process(_delta: float) -> void:
 
 func _on_placed(cells: Array[Vector2i]) -> void:
 	var map_controller := get_parent().get_parent()
-	occupied_cells = cells
 	var clicked_func: Callable = map_controller.selection._on_object_clicked
 	var targeted_func: Callable = map_controller.interactions._on_object_targeted
+	
+	occupied_cells = cells
 	clicked.connect(clicked_func)
 	targeted.connect(targeted_func)
 	

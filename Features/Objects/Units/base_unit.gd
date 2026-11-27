@@ -31,14 +31,24 @@ func _ready() -> void:
 	
 	if object.selectable:
 		add_to_group("Selectable", true)
+	
+	print(name, " is ready")
 
 
-func setup(cell_pos: Vector2i, map_controller: MapController) -> void:
+func setup(cell_pos: Vector2i, map_controller: MapController, player: Player) -> void:
 	clicked.connect(map_controller.selection._on_object_clicked)
 	targeted.connect(map_controller.interactions._on_object_targeted)
 	target_position_update_requested.connect(map_controller.movement._on_target_position_update_requested)
+	
+	if player != null:
+		print(player.display_name, "'s unit:")
+		team = player.team
+		owner_player = player
+	
 	current_cell = cell_pos
 	is_set_up = true
+	
+	print(name, " is set up")
 
 
 func _draw() -> void:
@@ -97,7 +107,6 @@ func take_damage(amount: float) -> void:
 	var dmg_reduction := armor / (armor + 15.0)
 	var actual_damage := amount * (1.0 - dmg_reduction)
 	health -= actual_damage
-	#TODO: damage numbers?
 
 
 func _on_damaged() -> void:
@@ -106,10 +115,21 @@ func _on_damaged() -> void:
 
 func _on_death() -> void:
 	#TODO: instead of queue_free, state should be set to dead,
-	# play death animation, after a timer it disappears and then queue_free
+	# play death animation, after anim it disappears and then queue_free
+	decrement_player_stat()
 	deselect()
 	call_deferred("queue_free")
 	print("Unit died")
+
+
+func increment_player_stat() -> void:
+	if owner_player != null:
+		owner_player.units += 1
+
+
+func decrement_player_stat() -> void:
+	if owner_player != null:
+		owner_player.units -= 1
 
 
 static func create_unit() -> BaseUnit:

@@ -20,6 +20,7 @@ config/version.demo_build=""
 [autoload]
 
 Global="*uid://bqu18lsa8fojj"
+PlayerManager="*uid://cvtymdtqtvi7q"
 
 [debug]
 

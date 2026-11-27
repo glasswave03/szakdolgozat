@@ -2,15 +2,7 @@ class_name WarriorUnit extends BaseUnit
 
 
 func _ready() -> void:
-	health = object.max_health
-	$HealthBar.max_value = object.max_health
-	$HealthBar.value = health
-	
-	var group_name: StringName = object.get_group_name()
-	add_to_group(group_name)
-	
-	if object.selectable:
-		add_to_group("Selectable", true)
+	super()
 
 
 static func create_unit() -> WarriorUnit:

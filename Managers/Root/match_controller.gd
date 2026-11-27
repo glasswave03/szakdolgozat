@@ -1,6 +1,6 @@
 ## Root of the match being played
 ##
-## 
+## Holds the [member MapController] and [member MapScene] instance
 class_name MatchController extends Node
 
 var maps: Dictionary[String, PackedScene] = {
@@ -12,13 +12,9 @@ var maps: Dictionary[String, PackedScene] = {
 @export var map_controller: MapController
 @export var map: MapScene
 
-var player_manager: PlayerManager
-
 
 func _ready() -> void:
 	#TODO: should be set up through the lobby menu
-	player_manager = PlayerManager.new()
-	add_child(player_manager)
 	
 	map_controller = MapController.new()
 	add_child(map_controller)

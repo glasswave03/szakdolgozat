@@ -71,6 +71,7 @@ func setup(_map: MapScene) -> void:
 	ui.destroy_requested.connect(ui_actions.destroy_selected_buildings)
 	
 	map.setup_objects()
+	map.setup_selectables()
 
 
 func astar_grid_setup() -> void:
@@ -108,10 +109,13 @@ func _unhandled_input(event: InputEvent) -> void:
 					continue
 				
 				if object is BaseUnit:
-					if object.target != null:
-						movement.move_unit_to_target(object, object.target)
-					else:
-						movement.move_selected(selection.selected_objects, mouse_pos)
+					var target: BaseObject = null
+					if is_instance_valid(object.target):
+						target = object.target
+					movement.move_selected(selection.selected_objects, mouse_pos)
+					if target != null and target is BaseObject:
+						object.target = target
+						movement.move_unit_to_target(object as BaseUnit, target)
 				
 				if object is BaseBuilding:
 					movement.move_selected(selection.selected_objects, mouse_pos)
@@ -129,8 +133,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func debug_spawn_warrior(mouse_pos: Vector2) -> WarriorUnit:
 	var unit_scene := load("res://Features/Objects/Units/warrior_unit.tscn")
 	var new_unit: WarriorUnit = unit_scene.instantiate()
-	new_unit.setup(tilemap.to_local(tilemap.local_to_map(mouse_pos)), self)
+	var team_one := PlayerManager.get_player_by_team(1 as PlayerManager.Teams)
+	
+	new_unit.setup(tilemap.to_local(tilemap.local_to_map(mouse_pos)), self, team_one)
 	new_unit.global_position = mouse_pos
-	#TODO: object spawned signal
 	
 	return new_unit

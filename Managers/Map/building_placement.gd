@@ -5,12 +5,15 @@ const BarracksScene := preload("res://Features/Objects/Buildings/barracks_buildi
 const HouseScene := preload("res://Features/Objects/Buildings/house_building.tscn")
 const TownHallScene := preload("res://Features/Objects/Buildings/town_hall_building.tscn")
 
+const BUILDING_GROUND_COORDS := Vector2i(3,0)
 const RUBBLE_COORDS := Vector2i(2,0)
 
 var map: MapScene
 var placing_building: bool = false
 var building_preview: BaseBuilding
 var mouse_pos: Vector2
+
+@onready var tilemap := map.tilemap
 
 
 func setup(_map: MapScene) -> void:
@@ -78,7 +81,22 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func place_building(global_pos: Vector2) -> void:
-	var tilemap := map.tilemap
+	var cells: Array[Vector2i] = get_building_cells(global_pos)
+	
+	make_cells_solid(cells)
+	
+	building_preview.placed.emit(cells)
+	building_preview.modulate = Color.WHITE
+	building_preview.death.connect(_on_building_destroyed.bind(building_preview))
+	
+	if building_preview.has_unit_factory():
+		building_preview.unit_factory.unit_spawned.connect(get_parent().movement._on_unit_spawned)
+	
+	building_preview = null
+	placing_building = false
+
+
+func get_building_cells(global_pos: Vector2) -> Array[Vector2i]:
 	var local_pos: Vector2 = map.tilemap.to_local(global_pos)
 	var coords: Vector2i = map.tilemap.local_to_map(local_pos)
 	var tilesize: Vector2i = building_preview.building_res.calculate_tilesize()
@@ -90,23 +108,19 @@ func place_building(global_pos: Vector2) -> void:
 				var cell_coords := Vector2i(coords.x + x, coords.y + y)
 				
 				cells.append(cell_coords)
-				
-				#TODO: set to rubble coords on atlas
-				tilemap.set_cell(cell_coords, 1, RUBBLE_COORDS, 0)
-				
-				var tile_data := tilemap.get_cell_tile_data(cell_coords)
-				if tile_data == null or not tile_data.get_custom_data("walkable"):
-					get_parent().astar_grid.set_point_solid(cell_coords, true)
 	
-	building_preview.placed.emit(cells)
-	building_preview.modulate = Color.WHITE
-	building_preview.death.connect(_on_building_destroyed.bind(building_preview))
+	return cells
+
+
+func make_cells_solid(cells: Array[Vector2i]) -> void:
+	for cell in cells:
+		print(cell)
+		tilemap.set_cell(cell, 1, BUILDING_GROUND_COORDS, 0)
+		
+		var tile_data := tilemap.get_cell_tile_data(cell)
+		if tile_data == null or not tile_data.get_custom_data("walkable"):
+			get_parent().astar_grid.set_point_solid(cell, true)
 	
-	if building_preview.has_unit_factory():
-		building_preview.unit_factory.unit_spawned.connect(get_parent().movement._on_unit_spawned)
-	
-	building_preview = null
-	placing_building = false
 
 
 func preview_building(scene: PackedScene, parent: Node, layer: TileMapLayer, _mouse_pos: Vector2) -> BaseBuilding:
@@ -120,7 +134,6 @@ func preview_building(scene: PackedScene, parent: Node, layer: TileMapLayer, _mo
 
 func _on_building_destroyed(building: BaseBuilding) -> void:
 	var counter := 0
-	var tilemap := map.tilemap
 	print("building cells: ", building.occupied_cells)
 	print(tilemap.get_used_rect())
 	for x in tilemap.get_used_rect().size.x:
@@ -136,6 +149,7 @@ func _on_building_destroyed(building: BaseBuilding) -> void:
 			
 			if tile_pos == cell:
 				var tile_data := tilemap.get_cell_tile_data(cell)
+				tilemap.set_cell(cell, 1, RUBBLE_COORDS, 0)
 				if tile_data == null or not tile_data.get_custom_data("walkable"):
 					get_parent().astar_grid.set_point_solid(cell, false)
 				

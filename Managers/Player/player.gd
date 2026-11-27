@@ -3,8 +3,13 @@ class_name Player extends RefCounted
 
 var display_name: String
 var team: PlayerManager.Teams
-var buildings: int
-var units: int
-var gold: int
-var population: int
+var buildings: int = 0
+var units: int = 0
+var gold: int = 0
+var population: int = 0
 var max_population: int = 20
+
+
+func get_stats_string() -> String:
+	return "Team " + str(team) + ": " + display_name + " has: " + str(buildings) + " buildings, " + \
+	str(units) + " units, " + str(gold) + " gold."

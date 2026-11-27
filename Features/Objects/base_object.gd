@@ -7,6 +7,7 @@ signal clicked(object: BaseObject, event: InputEventMouseButton)
 signal targeted(object: BaseObject)
 
 @export var object: Resource
+var owner_player: Player = null
 var health: float:
 	set = set_health
 

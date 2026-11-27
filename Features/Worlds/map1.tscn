@@ -4,7 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://curl474s8liu4" path="res://Assets/icon.svg" id="2_18ja4"]
 [ext_resource type="Resource" uid="uid://2quclpouodlp" path="res://Features/Resources/big_map_settings.tres" id="2_wh76p"]
 [ext_resource type="Texture2D" uid="uid://ca66dlf4w6840" path="res://Assets/Sprites/atlas.png" id="3_k145m"]
+[ext_resource type="PackedScene" uid="uid://ci1dagr0qp7b3" path="res://Features/Objects/Buildings/town_hall_building.tscn" id="5_6y2sj"]
 [ext_resource type="PackedScene" uid="uid://bryerb4ud0yke" path="res://Features/Objects/gold_mine.tscn" id="5_jfiep"]
+[ext_resource type="PackedScene" uid="uid://epcndduay2sp" path="res://Features/Objects/Units/warrior_unit.tscn" id="6_ds2bh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7vjjh"]
 texture = ExtResource("2_18ja4")
@@ -39,6 +41,7 @@ texture_region_size = Vector2i(32, 32)
 6:2/0/texture_origin = Vector2i(-16, -16)
 0:5/size_in_atlas = Vector2i(3, 3)
 0:5/0 = 0
+3:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_18ja4"]
 tile_size = Vector2i(32, 32)
@@ -66,17 +69,36 @@ limit_top = -2048
 limit_right = 2080
 limit_bottom = 2080
 
-[node name="SpawnPoint1" type="Marker2D" parent="." unique_id=2064340327]
-position = Vector2(-1205, -1419)
+[node name="TownHall" parent="." unique_id=818635033 instance=ExtResource("5_6y2sj")]
+position = Vector2(-1510, -1688)
 
-[node name="SpawnPoint2" type="Marker2D" parent="." unique_id=1125095604]
-position = Vector2(1295, -1463)
+[node name="WarriorUnit" parent="." unique_id=1991387416 instance=ExtResource("6_ds2bh")]
+position = Vector2(-1370, -1644)
 
-[node name="SpawnPoint3" type="Marker2D" parent="." unique_id=611500328]
+[node name="Mines" type="Node2D" parent="." unique_id=226207482]
+
+[node name="GoldMine" parent="Mines" unique_id=172779373 instance=ExtResource("5_jfiep")]
+position = Vector2(-1843, -1864)
+
+[node name="GoldMine2" parent="Mines" unique_id=1985440035 instance=ExtResource("5_jfiep")]
+position = Vector2(1850, -1851)
+
+[node name="GoldMine3" parent="Mines" unique_id=1013414542 instance=ExtResource("5_jfiep")]
+position = Vector2(-1749, 1759)
+
+[node name="GoldMine4" parent="Mines" unique_id=1290652529 instance=ExtResource("5_jfiep")]
+position = Vector2(1769, 1815)
+
+[node name="Spawns" type="Node2D" parent="." unique_id=125947549]
+
+[node name="SpawnPoint1" type="Marker2D" parent="Spawns" unique_id=2064340327]
+position = Vector2(-1633, -1609)
+
+[node name="SpawnPoint2" type="Marker2D" parent="Spawns" unique_id=1125095604]
+position = Vector2(1516, -1580)
+
+[node name="SpawnPoint3" type="Marker2D" parent="Spawns" unique_id=611500328]
 position = Vector2(-1406, 1335)
 
-[node name="SpawnPoint4" type="Marker2D" parent="." unique_id=364338434]
-position = Vector2(1094, 1321)
-
-[node name="GoldMine" parent="." unique_id=172779373 instance=ExtResource("5_jfiep")]
-position = Vector2(-1843, -1864)
+[node name="SpawnPoint4" type="Marker2D" parent="Spawns" unique_id=364338434]
+position = Vector2(1378, 1638)

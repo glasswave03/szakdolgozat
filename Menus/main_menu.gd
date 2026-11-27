@@ -3,12 +3,7 @@ extends Control
 const SettingsMenu: String = "res://Menus/settings_menu.tscn"
 
 func _on_play_pressed() -> void:
-	var players: Array[Player] = []
-	
-	for i in range(0, 3):
-		var player: Player = Player.new()
-		player.display_name = "player" + str(i)
-		players.append(player)
+	var players: Dictionary[int, Player] = PlayerManager.make_players(3)
 	
 	if Global.game_manager.start_match(players):
 		queue_free()

@@ -23,13 +23,27 @@ func _input(event: InputEvent) -> void:
 
 func move_camera() -> void:
 	if Input.is_action_pressed("camera_left"):
-		camera.position.x -= camera_speed * get_process_delta_time()
+		camera.global_position.x -= camera_speed * get_process_delta_time()
 	if Input.is_action_pressed("camera_right"):
-		camera.position.x += camera_speed * get_process_delta_time()
+		camera.global_position.x += camera_speed * get_process_delta_time()
 	if Input.is_action_pressed("camera_up"):
-		camera.position.y -= camera_speed * get_process_delta_time()
+		camera.global_position.y -= camera_speed * get_process_delta_time()
 	if Input.is_action_pressed("camera_down"):
-		camera.position.y += camera_speed * get_process_delta_time()
+		camera.global_position.y += camera_speed * get_process_delta_time()
+	
+	var limit := Vector2.ZERO
+	var half_x: float = (get_viewport().size.x / 2) / camera.zoom.x
+	var half_y: float = (get_viewport().size.y / 2) / camera.zoom.y
+	var half_viewport := Vector2(half_x, half_y)
+	
+	limit.x = clampf(camera.global_position.x,
+		camera.limit_left + half_viewport.x,
+		camera.limit_right - half_viewport.x)
+	limit.y = clampf(camera.global_position.y,
+		camera.limit_top + half_viewport.y,
+		camera.limit_bottom - half_viewport.y)
+	
+	camera.global_position = limit
 
 
 func camera_zoom(event: InputEvent) -> void:
@@ -38,5 +52,5 @@ func camera_zoom(event: InputEvent) -> void:
 	if event.is_action_pressed("scroll_down") and camera.zoom >= MIN_ZOOM:
 		camera.zoom -= SCROLL_SPEED
 	
-	clampf(camera.zoom.x, MIN_ZOOM.x, MAX_ZOOM.x)
-	clampf(camera.zoom.y, MIN_ZOOM.y, MAX_ZOOM.y)
+	camera.zoom.x = clampf(camera.zoom.x, MIN_ZOOM.x, MAX_ZOOM.x)
+	camera.zoom.y = clampf(camera.zoom.y, MIN_ZOOM.y, MAX_ZOOM.y)
