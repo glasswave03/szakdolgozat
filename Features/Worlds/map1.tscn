@@ -1,19 +1,9 @@
 [gd_scene format=4 uid="uid://b5000y3t10rg7"]
 
 [ext_resource type="Script" uid="uid://ds8e3dbhiujb4" path="res://Features/Worlds/map_scene.gd" id="1_jfiep"]
-[ext_resource type="Texture2D" uid="uid://curl474s8liu4" path="res://Assets/icon.svg" id="2_18ja4"]
 [ext_resource type="Resource" uid="uid://2quclpouodlp" path="res://Features/Resources/big_map_settings.tres" id="2_wh76p"]
 [ext_resource type="Texture2D" uid="uid://ca66dlf4w6840" path="res://Assets/Sprites/atlas.png" id="3_k145m"]
-[ext_resource type="PackedScene" uid="uid://ci1dagr0qp7b3" path="res://Features/Objects/Buildings/town_hall_building.tscn" id="5_6y2sj"]
 [ext_resource type="PackedScene" uid="uid://bryerb4ud0yke" path="res://Features/Objects/gold_mine.tscn" id="5_jfiep"]
-[ext_resource type="PackedScene" uid="uid://epcndduay2sp" path="res://Features/Objects/Units/warrior_unit.tscn" id="6_ds2bh"]
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7vjjh"]
-texture = ExtResource("2_18ja4")
-texture_region_size = Vector2i(32, 32)
-1:3/0 = 0
-1:3/0/custom_data_0 = true
-2:2/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wh76p"]
 texture = ExtResource("3_k145m")
@@ -47,7 +37,6 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 custom_data_layer_0/name = "walkable"
 custom_data_layer_0/type = 1
-sources/0 = SubResource("TileSetAtlasSource_7vjjh")
 sources/1 = SubResource("TileSetAtlasSource_wh76p")
 
 [node name="Map" type="Node2D" unique_id=1757636507 node_paths=PackedStringArray("tilemap", "camera")]
@@ -69,12 +58,6 @@ limit_top = -2048
 limit_right = 2080
 limit_bottom = 2080
 
-[node name="TownHall" parent="." unique_id=818635033 instance=ExtResource("5_6y2sj")]
-position = Vector2(-1510, -1688)
-
-[node name="WarriorUnit" parent="." unique_id=1991387416 instance=ExtResource("6_ds2bh")]
-position = Vector2(-1370, -1644)
-
 [node name="Mines" type="Node2D" parent="." unique_id=226207482]
 
 [node name="GoldMine" parent="Mines" unique_id=172779373 instance=ExtResource("5_jfiep")]
@@ -92,13 +75,13 @@ position = Vector2(1769, 1815)
 [node name="Spawns" type="Node2D" parent="." unique_id=125947549]
 
 [node name="SpawnPoint1" type="Marker2D" parent="Spawns" unique_id=2064340327]
-position = Vector2(-1633, -1609)
+position = Vector2(-1639, -1704)
 
 [node name="SpawnPoint2" type="Marker2D" parent="Spawns" unique_id=1125095604]
-position = Vector2(1516, -1580)
+position = Vector2(1609, -1672)
 
 [node name="SpawnPoint3" type="Marker2D" parent="Spawns" unique_id=611500328]
-position = Vector2(-1406, 1335)
+position = Vector2(-1442, 1557)
 
 [node name="SpawnPoint4" type="Marker2D" parent="Spawns" unique_id=364338434]
 position = Vector2(1378, 1638)

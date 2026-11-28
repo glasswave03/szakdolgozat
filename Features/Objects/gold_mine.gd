@@ -17,7 +17,6 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 			clicked.emit(self, event)
 		if event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			targeted.emit(self)
-			print("is goldmine targetable: ", targeted.has_connections())
 			get_tree().get_root().set_input_as_handled()
 
 
@@ -28,10 +27,11 @@ func _process(_delta: float) -> void:
 
 func _on_depleted() -> void:
 	is_depleted = true
-	sprite.texture.region.x = 128
+	modulate = Color.RED
 	input_pickable = false
 	printerr("Gold mine is empty!")
 
 
 func take_damage(amount: float) -> void:
 	gold_amount -= int(amount)
+	print(gold_amount, " gold remaining in mine")

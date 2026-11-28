@@ -1,4 +1,4 @@
-class_name FormationService extends RefCounted
+class_name SquareFormation extends BaseFormation
 
 
 func create_formation(unit_count: int, origin: Vector2i) -> Array[Vector2i]:

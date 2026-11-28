@@ -1,15 +1,16 @@
 class_name MovementService extends RefCounted
 
-var formation_service: FormationService
+var formation_type: BaseFormation
 var grid: AStarGrid2D
 var tilemap: TileMapLayer
 
 
-func _init(_formation_service: FormationService,
+func _init(
+		_formation_type: BaseFormation,
 		_grid: AStarGrid2D,
 		_tilemap: TileMapLayer
 	) -> void:
-	formation_service = _formation_service
+	formation_type = _formation_type
 	grid = _grid
 	tilemap = _tilemap
 
@@ -25,7 +26,6 @@ func move_selected(objects: Array[BaseObject], global_pos: Vector2) -> void:
 		
 		if object is BaseUnit:
 			units.append(object)
-			object.target = null
 		elif object is BaseBuilding:
 			buildings.append(object)
 	
@@ -33,12 +33,12 @@ func move_selected(objects: Array[BaseObject], global_pos: Vector2) -> void:
 		for building: BaseBuilding in buildings:
 			if building.has_unit_factory():
 				# converts position back to global for correct placement
-				var pos := tilemap.to_global(tilemap.map_to_local(target_cell))
-				building.unit_factory.set_rally_point(pos)
+				var snapped_pos := tilemap.to_global(tilemap.map_to_local(target_cell))
+				building.unit_factory.set_rally_point(snapped_pos)
 	
 	if units.is_empty(): return
 	
-	var positions := formation_service.create_formation(
+	var positions := formation_type.create_formation(
 		units.size(),
 		target_cell
 	)

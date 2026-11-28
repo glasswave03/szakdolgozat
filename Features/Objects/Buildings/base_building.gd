@@ -1,3 +1,4 @@
+@abstract
 class_name BaseBuilding extends BaseObject
 
 signal placed(cells: Array[Vector2i])
@@ -6,8 +7,8 @@ signal placed(cells: Array[Vector2i])
 
 var is_overlapping: bool = false
 var overlap_counter: int = 0
-var overlap_color: Color = Color(1,0,0,0.3)
-var placement_color: Color = Color(1,1,1,0.3)
+var overlap_color: Color = Color(1, 0, 0, 0.3)
+var placement_color: Color = Color(1, 1, 1, 0.3)
 var team: PlayerManager.Teams
 var occupied_cells: Array[Vector2i]
 
@@ -23,6 +24,13 @@ func _ready() -> void:
 	
 	if object.selectable:
 		add_to_group("Selectable", true)
+	
+	increment_player_stat()
+
+
+func setup(player: Player) -> void:
+	owner_player = player
+	team = player.team
 
 
 func _on_damaged() -> void:
@@ -35,12 +43,19 @@ func take_damage(amount: float) -> void:
 
 func destroy() -> void:
 	#TODO: disable interaction and await animations
+	decrement_player_stat()
 	death.emit()
 
 
 func _on_death() -> void:
 	#TODO: set cells under building to be walkable again
-	
+	# ! this is currently being done by building_placement.gd
+	# ? decide if placement should be done explicitly in the building or by the placement script
+	decrement_player_stat()
+	if owner_player.units < 0 or owner_player.buildings < 0:
+		printerr("something went wrong")
+	if owner_player.units == 0 and owner_player.buildings == 0:
+		owner_player.lose()
 	deselect()
 	call_deferred("queue_free")
 	print(object.name, " destroyed")
@@ -58,15 +73,20 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 
 func increment_player_stat() -> void:
 	if owner_player != null:
-		owner_player.units += 1
+		owner_player.buildings += 1
+		print(owner_player.get_stats_string())
+	else:
+		printerr(name, " has no owner!")
 
 
 func decrement_player_stat() -> void:
 	if owner_player != null:
-		owner_player.units -= 1
+		owner_player.buildings -= 1
+		print(owner_player.get_stats_string())
+	else:
+		printerr(name, " has no owner!")
 
-func has_unit_factory() -> bool:
-	return false
+@abstract func has_unit_factory() -> bool
 
 
 #region placement
@@ -91,7 +111,7 @@ func _on_placed(cells: Array[Vector2i]) -> void:
 	occupied_cells = cells
 	clicked.connect(clicked_func)
 	targeted.connect(targeted_func)
-	
+
 	monitoring = false
 	modulate = Color.WHITE
 	$HealthBar.visible = true

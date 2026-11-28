@@ -10,6 +10,7 @@ func _on_object_targeted(object: BaseObject) -> void:
 			
 			if unit == object: 
 				print("same unit")
+				unit.target = null
 			elif unit.team == unit.target.team:
 				print("same team")
 			else:
@@ -23,6 +24,6 @@ func _on_selection_changed(selection: Array[BaseObject]) -> void:
 			units.append(unit)
 
 
-func _on_gold_deposited(amount: int, to: Player) -> void:
-	to.player_gold += amount
-	print(amount, " gold deposited. player's gold now: ", to.player_gold)
+func _on_gold_deposited(amount: int, player: Player) -> void:
+	player.gold += amount
+	print(amount, " gold deposited. player's gold now: ", player.gold)

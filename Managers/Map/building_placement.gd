@@ -115,7 +115,7 @@ func get_building_cells(global_pos: Vector2) -> Array[Vector2i]:
 func make_cells_solid(cells: Array[Vector2i]) -> void:
 	for cell in cells:
 		print(cell)
-		tilemap.set_cell(cell, 1, BUILDING_GROUND_COORDS, 0)
+		tilemap.set_cell(cell, 0, BUILDING_GROUND_COORDS, 0)
 		
 		var tile_data := tilemap.get_cell_tile_data(cell)
 		if tile_data == null or not tile_data.get_custom_data("walkable"):

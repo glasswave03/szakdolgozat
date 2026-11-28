@@ -21,5 +21,5 @@ texture = SubResource("AtlasTexture_8c242")
 [node name="Shape" type="CollisionShape2D" parent="." unique_id=1771832967]
 shape = SubResource("RectangleShape2D_8c242")
 
-[connection signal="depleted" from="." to="." method="_on_depleted"]
+[connection signal="depleted" from="." to="." method="_on_depleted" flags=6]
 [connection signal="input_event" from="." to="." method="_on_input_event"]

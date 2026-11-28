@@ -5,50 +5,44 @@
 [node name="SelectionUI" type="Control" unique_id=1841617272]
 process_mode = 3
 layout_mode = 3
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -350.0
-offset_top = -100.0
-offset_right = 350.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_ekg4c")
 
 [node name="Layout" type="Control" parent="." unique_id=944582245]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -350.625
-offset_top = -102.0
-offset_right = 350.625
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="ColorRect" type="ColorRect" parent="Layout" unique_id=196457986]
-custom_minimum_size = Vector2(700, 0)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
+anchors_preset = 12
 anchor_top = 1.0
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -350.0
-offset_top = -100.0
-offset_right = 350.0
 grow_horizontal = 2
 grow_vertical = 0
-color = Color(1, 1, 1, 0.39215687)
+color = Color(0.5931336, 0.59313357, 0.59313357, 1)
 
 [node name="Label" type="Label" parent="Layout/ColorRect" unique_id=1766349172]
 layout_mode = 1
-offset_right = 132.0
-offset_bottom = 127.0
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+offset_right = 70.0
+offset_bottom = -77.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Selected:"
 
 [node name="BuildingUI" type="Control" parent="Layout" unique_id=41284623]
@@ -63,8 +57,6 @@ grow_horizontal = 0
 grow_vertical = 0
 
 [node name="HBox" type="HBoxContainer" parent="Layout/BuildingUI" unique_id=674663518]
-custom_minimum_size = Vector2(100, 100)
-custom_maximum_size = Vector2(700, -1)
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -72,7 +64,7 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -168.0
-offset_top = -101.0
+offset_top = -31.0
 grow_horizontal = 0
 grow_vertical = 0
 
@@ -90,20 +82,25 @@ text = "Destroy"
 
 [node name="UnitUI" type="Control" parent="Layout" unique_id=277777754]
 layout_mode = 1
-anchors_preset = 2
+anchors_preset = 7
+anchor_left = 0.5
 anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
+grow_horizontal = 2
 grow_vertical = 0
 
 [node name="Grid" type="GridContainer" parent="Layout/UnitUI" unique_id=1895486166]
-custom_maximum_size = Vector2(455, 100)
 layout_mode = 1
-anchors_preset = 2
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 73.625
+offset_left = -560.0
 offset_top = -97.0
-offset_right = 527.625
+offset_right = 441.0
+grow_horizontal = 0
 grow_vertical = 0
 columns = 5
 

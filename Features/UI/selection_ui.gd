@@ -3,6 +3,7 @@ extends Control
 signal spawn_requested(buildings: Array[BaseBuilding])
 signal destroy_requested(buildings: Array[BaseBuilding])
 
+@onready var layout: Control = $Layout
 @onready var building_ui: Control = $Layout/BuildingUI
 @onready var unit_ui: Control = $Layout/UnitUI
 @onready var unit_grid: GridContainer = $Layout/UnitUI/Grid

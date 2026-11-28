@@ -1,3 +1,4 @@
+@abstract
 class_name BaseUnit extends BaseObject
 
 signal target_position_update_requested(from: BaseUnit, to: BaseObject)
@@ -32,7 +33,7 @@ func _ready() -> void:
 	if object.selectable:
 		add_to_group("Selectable", true)
 	
-	print(name, " is ready")
+	increment_player_stat()
 
 
 func setup(cell_pos: Vector2i, map_controller: MapController, player: Player) -> void:
@@ -41,14 +42,11 @@ func setup(cell_pos: Vector2i, map_controller: MapController, player: Player) ->
 	target_position_update_requested.connect(map_controller.movement._on_target_position_update_requested)
 	
 	if player != null:
-		print(player.display_name, "'s unit:")
 		team = player.team
 		owner_player = player
 	
 	current_cell = cell_pos
 	is_set_up = true
-	
-	print(name, " is set up")
 
 
 func _draw() -> void:
@@ -92,7 +90,9 @@ func set_path(path: PackedVector2Array) -> void:
 
 
 func target_check() -> void:
-	if target == self or target.team == team: 
+	if target == self:
+		print("target is self, setting target to null")
+		#TODO: set follow on same team
 		target = null
 		return
 	
@@ -117,6 +117,10 @@ func _on_death() -> void:
 	#TODO: instead of queue_free, state should be set to dead,
 	# play death animation, after anim it disappears and then queue_free
 	decrement_player_stat()
+	if owner_player.units < 0 or owner_player.buildings < 0:
+		printerr("something went wrong")
+	if owner_player.units == 0 and owner_player.buildings == 0:
+		owner_player.lose()
 	deselect()
 	call_deferred("queue_free")
 	print("Unit died")
@@ -125,11 +129,17 @@ func _on_death() -> void:
 func increment_player_stat() -> void:
 	if owner_player != null:
 		owner_player.units += 1
+		print(owner_player.get_stats_string())
+	else:
+		printerr(name, " has no owner!")
 
 
 func decrement_player_stat() -> void:
 	if owner_player != null:
 		owner_player.units -= 1
+		print(owner_player.get_stats_string())
+	else:
+		printerr(name, " has no owner!")
 
 
 static func create_unit() -> BaseUnit:

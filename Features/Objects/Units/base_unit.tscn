@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cbl8iqefwvy8x" path="res://Features/Resources/unit.gd" id="2_3cgxv"]
 [ext_resource type="Script" uid="uid://cewmlxh0qog2d" path="res://Features/Resources/object.gd" id="2_gtde7"]
 [ext_resource type="Resource" uid="uid://bipgfw7jtooh5" path="res://Features/Resources/peasant_combat_resource.tres" id="3_3cgxv"]
+[ext_resource type="Texture2D" uid="uid://ca66dlf4w6840" path="res://Assets/Sprites/atlas.png" id="5_6dr3m"]
 
 [sub_resource type="Resource" id="Resource_upyqu"]
 script = ExtResource("2_3cgxv")
@@ -19,8 +20,12 @@ selection_size = 32.0
 group = 1
 metadata/_custom_type_script = "uid://cewmlxh0qog2d"
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekg4c"]
+atlas = ExtResource("5_6dr3m")
+region = Rect2(0, 32, 32, 32)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q5kjn"]
-size = Vector2(31, 39)
+size = Vector2(32, 32)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_50br4"]
 bg_color = Color(1, 0, 0, 1)
@@ -37,9 +42,9 @@ combat_resource = ExtResource("3_3cgxv")
 object = SubResource("Resource_gtde7")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1947353019]
+texture = SubResource("AtlasTexture_ekg4c")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=973093022]
-position = Vector2(-1.5, 2.5)
 shape = SubResource("RectangleShape2D_q5kjn")
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=923963053]

@@ -10,7 +10,7 @@ var camera_controller: CameraController
 
 var selection: SelectionManager
 var groups: GroupManager
-var formations: FormationService
+var formations: BaseFormation
 var movement: MovementService
 var dragbox: DragboxService
 var placement: BuildingPlacement
@@ -24,17 +24,17 @@ var tile_size: int
 @onready var astar_grid: AStarGrid2D = AStarGrid2D.new()
 
 
-func setup(_map: MapScene) -> void:
-	map = _map
+func setup(_map: PackedScene) -> void:
+	map = _map.instantiate()
 	tile_size = map.settings.tile_size
 	tilemap = map.tilemap
 	camera = map.camera
 	add_child(map)
 	
-	camera_controller = CameraController.new(camera)
-	add_child(camera_controller)
+	add_camera_controller()
 	
-	formations = FormationService.new()
+	#TODO: formation should be handled by MovementService to be more dynamic and changeable
+	formations = SquareFormation.new()
 	movement = MovementService.new(formations, astar_grid, tilemap)
 	dragbox = DragboxService.new(camera)
 	add_child(dragbox)
@@ -53,25 +53,15 @@ func setup(_map: MapScene) -> void:
 	
 	astar_grid_setup()
 	
-	# making UI dynamically
-	canvas = CanvasLayer.new()
-	canvas.name = "UserInterface"
-	add_child(canvas)
-	ui = preload("res://Features/UI/selection_ui.tscn").instantiate()
-	ui.name = "SelectionUI"
-	canvas.add_child(ui)
-	
-	var ui_selection_changed: Callable = ui._on_selection_changed
-	selection.changed.connect(ui_selection_changed)
-	selection.changed.connect(interactions._on_selection_changed)
-	
-	ui_actions = UIActionService.new()
-	
-	ui.spawn_requested.connect(ui_actions.spawn_units_at_selected_buildings)
-	ui.destroy_requested.connect(ui_actions.destroy_selected_buildings)
+	make_ui()
 	
 	map.setup_objects()
-	map.setup_selectables()
+	map.setup_spawn_points()
+
+
+func add_camera_controller() -> void:
+	camera_controller = CameraController.new(camera)
+	add_child(camera_controller)
 
 
 func astar_grid_setup() -> void:
@@ -89,7 +79,7 @@ func astar_grid_setup() -> void:
 	for x in tilemap.get_used_rect().size.x:
 		for y in tilemap.get_used_rect().size.y:
 			var tile_pos := Vector2i(
-				x + tilemap.get_used_rect().position.x, 
+				x + tilemap.get_used_rect().position.x,
 				y + tilemap.get_used_rect().position.y
 			)
 			var tile_data := tilemap.get_cell_tile_data(tile_pos)
@@ -98,27 +88,46 @@ func astar_grid_setup() -> void:
 				astar_grid.set_point_solid(tile_pos, true)
 
 
+func make_ui() -> void:
+	canvas = CanvasLayer.new()
+	canvas.name = "UserInterface"
+	add_child(canvas)
+	ui = preload("res://Features/UI/selection_ui.tscn").instantiate()
+	ui.name = "SelectionUI"
+	canvas.add_child(ui)
+	
+	var ui_selection_changed: Callable = ui._on_selection_changed
+	selection.changed.connect(ui_selection_changed)
+	selection.changed.connect(interactions._on_selection_changed)
+	
+	ui_actions = UIActionService.new()
+	
+	ui.spawn_requested.connect(ui_actions.spawn_units_at_selected_buildings)
+	ui.destroy_requested.connect(ui_actions.destroy_selected_buildings)
+
+
+func spawn_starting_peasants(player: Player, counter: int) -> void:
+	for p in range(map.settings.starting_peasants):
+		var peasant := PeasantUnit.create_unit()
+		var local_pos := map.tilemap.to_local(peasant.global_position)
+		var tile_pos := map.tilemap.local_to_map(local_pos)
+		
+		peasant.global_position = map.spawn_points[counter - 1]
+		peasant.setup(tile_pos, self, player)
+		
+		map.add_child(peasant, true)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	var mouse_pos: Vector2 = camera.get_global_mouse_position()
 	
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			for object: BaseObject in selection.selected_objects:
-				#TODO: clicking an empty tile should clear the target
-				if not is_instance_valid(object): 
-					continue
-				
 				if object is BaseUnit:
-					var target: BaseObject = null
-					if is_instance_valid(object.target):
-						target = object.target
-					movement.move_selected(selection.selected_objects, mouse_pos)
-					if target != null and target is BaseObject:
-						object.target = target
-						movement.move_unit_to_target(object as BaseUnit, target)
+					object.target = null
 				
-				if object is BaseBuilding:
-					movement.move_selected(selection.selected_objects, mouse_pos)
+				movement.move_selected(selection.selected_objects, mouse_pos)
 	
 	if event is InputEventKey:
 		if event.pressed:
