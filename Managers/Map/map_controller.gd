@@ -142,9 +142,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func debug_spawn_warrior(mouse_pos: Vector2) -> WarriorUnit:
 	var unit_scene := load("res://Features/Objects/Units/warrior_unit.tscn")
 	var new_unit: WarriorUnit = unit_scene.instantiate()
-	var team_one := PlayerManager.get_player_by_team(1 as PlayerManager.Teams)
+	var player := PlayerManager.local_player
 	
-	new_unit.setup(tilemap.to_local(tilemap.local_to_map(mouse_pos)), self, team_one)
+	new_unit.setup(tilemap.to_local(tilemap.local_to_map(mouse_pos)), self, player)
 	new_unit.global_position = mouse_pos
 	
 	return new_unit

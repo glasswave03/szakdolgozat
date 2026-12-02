@@ -19,7 +19,7 @@ func setup_match(players: Array[Player]) -> bool:
 	map_controller = MapController.new()
 	add_child(map_controller)
 	
-	var map_scene: PackedScene = selected_map_scene.get("small_map")
+	var map_scene: PackedScene = selected_map_scene.get("test_map")
 	map_controller.setup(map_scene)
 
 	var map := map_controller.map

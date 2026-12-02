@@ -43,14 +43,12 @@ func _on_spawn_timer_timeout() -> void:
 	
 	building.add_sibling(unit)
 	unit.global_position += building.global_position + spawn_offset
+	#TODO: fix this get_parent bs
 	var map_controller := get_parent().get_parent().get_parent()
-	var building_owner := PlayerManager.get_player_by_team(building.team)
+	var building_owner := building.owner_player
 	
 	unit.setup(Vector2i(unit.global_position), map_controller, building_owner)
 	
-	#TODO: make the unit do something like below
-	#unit.move_to(building.rally_point.global_position)
-	#TODO: connect this to movement_service
 	unit_spawned.emit(unit, rally_point.global_position)
 	print("remaining: ", spawn_queue)
 	

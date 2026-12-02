@@ -38,6 +38,9 @@ func clear_selection() -> void:
 
 
 func add_to_selection(object: BaseObject) -> void:
+	if not can_select(object):
+		return
+	
 	clear_freed_objects()
 	object.select()
 	selected_objects.append(object)
@@ -76,8 +79,10 @@ func _on_dragbox_released(rect: Rect2) -> void:
 	selected_rect = rect
 	
 	for object: BaseObject in get_tree().get_nodes_in_group("Selectable"):
-		if object.select_mode == true:
+		if can_select(object) and object.select_mode:
 			objects.append(object)
+		else:
+			object.deselect()
 	
 	select_objects(objects)
 
@@ -103,3 +108,7 @@ func _on_unit_button_pressed(unit: BaseUnit) -> void:
 	select_single(unit)
 	
 	changed.emit(selected_objects)
+
+
+func can_select(object: BaseObject) -> bool:
+	return object.belongs_to_local_player()

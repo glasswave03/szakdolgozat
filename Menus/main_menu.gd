@@ -5,6 +5,7 @@ const SETTINGS_MENU: String = "res://Menus/settings_menu.tscn"
 func _on_play_pressed() -> void:
 	var players: Array[Player] = PlayerManager.make_players(2)
 	
+	PlayerManager.players.clear()
 	PlayerManager.add_players(players)
 	
 	if Global.game_manager.start_match(players):

@@ -15,7 +15,6 @@ func _ready() -> void:
 func setup(cell_pos: Vector2i, map_controller: MapController, player: Player) -> void:
 	super(cell_pos, map_controller, player)
 	deposit.connect(map_controller.interactions._on_gold_deposited)
-	print(deposit.get_connections())
 
 
 func target_check() -> void:

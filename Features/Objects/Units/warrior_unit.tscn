@@ -19,6 +19,9 @@ bg_color = Color(1, 0, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ari8m"]
 bg_color = Color(0, 1, 0, 1)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_8c242"]
+radius = 128.0
+
 [node name="WarriorUnit" type="Area2D" unique_id=1991387416]
 script = ExtResource("1_wkpx5")
 unit_resource = ExtResource("2_44ynn")
@@ -46,6 +49,15 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_ari8m")
 show_percentage = false
 metadata/_edit_use_anchors_ = true
 
+[node name="Detection" type="Area2D" parent="." unique_id=66558577]
+
+[node name="Shape" type="CollisionShape2D" parent="Detection" unique_id=791768245]
+shape = SubResource("CircleShape2D_8c242")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
 [connection signal="damaged" from="." to="." method="_on_damaged"]
 [connection signal="death" from="." to="." method="_on_death"]
 [connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="area_entered" from="Detection" to="." method="_on_detection_area_entered"]
+[connection signal="area_exited" from="Detection" to="." method="_on_detection_area_exited"]

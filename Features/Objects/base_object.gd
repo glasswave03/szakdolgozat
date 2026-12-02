@@ -69,3 +69,7 @@ func select() -> void:
 
 func deselect() -> void:
 	select_mode = false
+
+
+func belongs_to_local_player() -> bool:
+	return owner_player == PlayerManager.local_player

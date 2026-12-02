@@ -1,4 +1,3 @@
-## Resource players can gather
 class_name GoldMine extends BaseObject
 
 signal depleted
@@ -29,7 +28,7 @@ func _on_depleted() -> void:
 	is_depleted = true
 	modulate = Color.RED
 	input_pickable = false
-	printerr("Gold mine is empty!")
+	print("Gold mine is empty!")
 
 
 func take_damage(amount: float) -> void:

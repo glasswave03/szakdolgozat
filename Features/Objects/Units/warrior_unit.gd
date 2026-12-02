@@ -16,3 +16,25 @@ static func create_unit() -> WarriorUnit:
 	new_unit.combat_resource = combat_res
 	new_unit.object = object_res
 	return new_unit
+
+#TODO: have a UI button to turn off detection
+func _on_detection_area_entered(area: Area2D) -> void:
+	if area is BaseUnit:
+		if area.team != team and (target == null or not is_instance_valid(target)):
+			target = area
+
+
+func _on_detection_area_exited(area: Area2D) -> void:
+	if area == target:
+		target = null
+
+
+func _on_area_entered(area: Area2D) -> void:
+	if area is BaseUnit:
+		if area.team != team and (target == null or not is_instance_valid(target)):
+			target = area
+
+
+func _on_area_exited(area: Area2D) -> void:
+	if area == target:
+		target = null

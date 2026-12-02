@@ -1,6 +1,8 @@
 extends BaseUnitFactory
 
+
 func _ready() -> void:
+	super()
 	spawn_time = 2.0
 
 
@@ -12,7 +14,7 @@ func queue_unit() -> void:
 	var unit: PeasantUnit = create_peasant()
 	
 	spawn_queue.push_back(unit)
-	print("queued unit")
+	print("queued peasant")
 	
 	if timer.is_stopped():
 		timer.start(spawn_time)

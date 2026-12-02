@@ -60,6 +60,7 @@ func _process(delta: float) -> void:
 		attack_cooldown -= delta
 	
 	if target != null:
+		#TODO: await animation before moving/attacking again
 		target_check()
 	
 	if current_path.is_empty() or current_path_index >= current_path.size():

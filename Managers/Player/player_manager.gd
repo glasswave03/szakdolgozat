@@ -13,8 +13,11 @@ enum Teams {
 }
 
 var players: Array[Player]
+var local_player: Player = null
 
 func add_player(player: Player) -> void:
+	if local_player == null:
+		local_player = player
 	players.append(player)
 	player.lost.connect(_on_player_lost)
 
@@ -23,6 +26,8 @@ func add_players(_players: Array[Player]) -> void:
 	players.append_array(_players)
 	for player in _players:
 		player.lost.connect(_on_player_lost)
+		if local_player == null:
+			local_player = player
 
 
 func get_player_by_team(team: Teams) -> Player:
