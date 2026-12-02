@@ -23,7 +23,6 @@ func setup_match(players: Array[Player]) -> bool:
 	map_controller.setup(map_scene)
 
 	var map := map_controller.map
-	#PlayerManager.add_players(players)
 	
 	if players.size() <= 1 or players.size() > map.settings.max_players:
 		call_deferred("queue_free")

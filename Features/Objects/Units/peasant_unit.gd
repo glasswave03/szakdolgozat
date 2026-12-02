@@ -5,7 +5,7 @@ signal deposit(gold: int, to: Player)
 var assigned_goldmine: GoldMine
 var closest_town_hall: TownHallBuilding
 var current_gold: int = 0
-var max_gold: int = 10
+@export var max_gold: int = 3
 
 
 func _ready() -> void:
@@ -19,27 +19,32 @@ func setup(cell_pos: Vector2i, map_controller: MapController, player: Player) ->
 
 
 func target_check() -> void:
-	if attack_cooldown > 0.0:
+	if target == self or not is_instance_valid(target):
+		print("invalid target, setting target to null")
+		target = null
 		return
-	print("targeted: ", target.name)
-	attack_cooldown = combat_resource.attack_rate
 	
-	if target.team != team and (target is BaseUnit or target is BaseBuilding):
-		target.take_damage(attack_damage)
-	elif target is GoldMine:
-		if target.is_depleted:
-			if current_gold > 0:
-				target = get_closest_town_hall()
+	if global_position.distance_to(target.global_position) > attack_range:
+		target_position_update_requested.emit(self, target)
+		return
+	
+	if attack_cooldown <= 0.0:
+		print("targeted: ", target.name)
+		attack_cooldown = combat_resource.attack_rate
 		
-		elif current_gold < max_gold:
-			var stop_cell: PackedVector2Array = [Vector2(current_cell)]
-			set_path(stop_cell)
-			print("did something, didnt collect gold yet tho ", target)
-			collect_gold()
-	elif target.team == team and target is TownHallBuilding:
-		deposit_gold()
-		if current_gold == 0:
-			go_to_goldmine()
+		if target.team != team and target is not GoldMine:
+			target.take_damage(attack_damage)
+		elif target is GoldMine:
+			if target.is_depleted or current_gold == max_gold:
+				take_gold_to_town_hall()
+			
+			elif current_gold < max_gold:
+				collect_gold()
+		
+		elif target.team == team and target is TownHallBuilding:
+			deposit_gold()
+			if current_gold == 0:
+				go_to_goldmine()
 
 
 func collect_gold() -> void:
@@ -50,27 +55,25 @@ func collect_gold() -> void:
 	
 	if assigned_goldmine.gold_amount <= gold_per_hit and assigned_goldmine.gold_amount > 0:
 		value = assigned_goldmine.gold_amount
-	elif gold_per_hit + current_gold >= max_gold:
+	elif gold_per_hit + current_gold > max_gold:
 		value = (gold_per_hit + current_gold) - max_gold
 	else:
 		value = gold_per_hit
 	
-	print(assigned_goldmine.gold_amount, " - ", value, " = ", assigned_goldmine.gold_amount-value, " gold remaining in mine")
 	assigned_goldmine.take_damage(value)
 	current_gold += value
-	if current_gold == max_gold:
-		take_gold_to_town_hall()
+	
 	print(name, " collected ", value, " gold, holding: ", current_gold, "/", max_gold)
 
 
 func take_gold_to_town_hall() -> void:
-	target = get_closest_town_hall()
+	target = _get_closest_town_hall()
 	
 	if target == null:
 		printerr("No town halls detected on the map!")
 
 
-func get_closest_town_hall() -> TownHallBuilding:
+func _get_closest_town_hall() -> TownHallBuilding:
 	if closest_town_hall != null:
 		return closest_town_hall
 	
@@ -81,9 +84,10 @@ func get_closest_town_hall() -> TownHallBuilding:
 			if closest == null:
 				closest = town_hall
 			
-			var closest_pos := closest.global_position
+			var closest_pos: Vector2 = closest.global_position
+			var next_pos: Vector2 = town_hall.global_position
 			var closest_dist := global_position.distance_squared_to(closest_pos)
-			var next_dist := global_position.distance_squared_to(town_hall.global_position)
+			var next_dist := global_position.distance_squared_to(next_pos)
 			
 			if closest_dist > next_dist:
 				closest = town_hall

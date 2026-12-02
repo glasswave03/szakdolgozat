@@ -56,6 +56,7 @@ func _on_death() -> void:
 		printerr("something went wrong")
 	if owner_player.units == 0 and owner_player.buildings == 0:
 		owner_player.lose()
+	
 	deselect()
 	call_deferred("queue_free")
 	print(object.name, " destroyed")

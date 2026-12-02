@@ -90,10 +90,13 @@ func set_path(path: PackedVector2Array) -> void:
 
 
 func target_check() -> void:
-	if target == self:
-		print("target is self, setting target to null")
-		#TODO: set follow on same team
+	if target == self or target is GoldMine or not is_instance_valid(target):
+		print("invalid target, setting target to null")
 		target = null
+		return
+	
+	if target.team == team:
+		target_position_update_requested.emit(self, target)
 		return
 	
 	if global_position.distance_to(target.global_position) > attack_range:

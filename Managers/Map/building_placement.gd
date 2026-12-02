@@ -83,7 +83,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func place_building(global_pos: Vector2) -> void:
 	var cells: Array[Vector2i] = get_building_cells(global_pos)
 	
-	make_cells_solid(cells)
+	#TODO: make deposit work with solid tiles too
+	#make_cells_solid(cells)
 	
 	building_preview.placed.emit(cells)
 	building_preview.modulate = Color.WHITE
@@ -149,7 +150,7 @@ func _on_building_destroyed(building: BaseBuilding) -> void:
 			
 			if tile_pos == cell:
 				var tile_data := tilemap.get_cell_tile_data(cell)
-				tilemap.set_cell(cell, 1, RUBBLE_COORDS, 0)
+				tilemap.set_cell(cell, 0, RUBBLE_COORDS, 0)
 				if tile_data == null or not tile_data.get_custom_data("walkable"):
 					get_parent().astar_grid.set_point_solid(cell, false)
 				
