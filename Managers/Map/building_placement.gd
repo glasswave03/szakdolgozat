@@ -84,17 +84,19 @@ func place_building(global_pos: Vector2) -> void:
 	var cells: Array[Vector2i] = get_building_cells(global_pos)
 	
 	#TODO: make deposit work with solid tiles too
+	# ? take the closest cell to the unit and offset one cell towards the unit
+	# on_area_entered would handle deposit
 	#make_cells_solid(cells)
 	
-	building_preview.owner_player = PlayerManager.local_player
-	building_preview.team = PlayerManager.local_player.team
+	building_preview.setup(PlayerManager.local_player)
 	print("owner: ", building_preview.owner_player)
 	building_preview.placed.emit(cells)
 	building_preview.modulate = Color.WHITE
 	building_preview.death.connect(_on_building_destroyed.bind(building_preview))
 	
 	if building_preview.has_unit_factory():
-		building_preview.unit_factory.unit_spawned.connect(get_parent().movement._on_unit_spawned)
+		var map_ctrlr := Global.game_manager.match_controller.map_controller
+		building_preview.unit_factory.unit_spawned.connect(map_ctrlr.movement._on_unit_spawned)
 	
 	building_preview = null
 	placing_building = false
@@ -123,7 +125,7 @@ func make_cells_solid(cells: Array[Vector2i]) -> void:
 		
 		var tile_data := tilemap.get_cell_tile_data(cell)
 		if tile_data == null or not tile_data.get_custom_data("walkable"):
-			get_parent().astar_grid.set_point_solid(cell, true)
+			Global.game_manager.match_controller.astar_grid.set_point_solid(cell, true)
 	
 
 
@@ -155,6 +157,6 @@ func _on_building_destroyed(building: BaseBuilding) -> void:
 				var tile_data := tilemap.get_cell_tile_data(cell)
 				tilemap.set_cell(cell, 0, RUBBLE_COORDS, 0)
 				if tile_data == null or not tile_data.get_custom_data("walkable"):
-					get_parent().astar_grid.set_point_solid(cell, false)
+					Global.game_manager.match_controller.astar_grid.set_point_solid(cell, false)
 				
 				counter += 1

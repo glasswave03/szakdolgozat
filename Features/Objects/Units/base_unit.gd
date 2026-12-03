@@ -32,8 +32,6 @@ func _ready() -> void:
 	
 	if object.selectable:
 		add_to_group("Selectable", true)
-	
-	increment_player_stat()
 
 
 func setup(cell_pos: Vector2i, map_controller: MapController, player: Player) -> void:
@@ -44,6 +42,7 @@ func setup(cell_pos: Vector2i, map_controller: MapController, player: Player) ->
 	if player != null:
 		team = player.team
 		owner_player = player
+		increment_player_stat()
 	
 	current_cell = cell_pos
 	is_set_up = true

@@ -50,6 +50,7 @@ show_percentage = false
 metadata/_edit_use_anchors_ = true
 
 [node name="Detection" type="Area2D" parent="." unique_id=66558577]
+collision_layer = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Detection" unique_id=791768245]
 shape = SubResource("CircleShape2D_8c242")

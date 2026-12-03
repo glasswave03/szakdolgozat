@@ -43,8 +43,7 @@ func _on_spawn_timer_timeout() -> void:
 	
 	building.add_sibling(unit)
 	unit.global_position += building.global_position + spawn_offset
-	#TODO: fix this get_parent bs
-	var map_controller := get_parent().get_parent().get_parent()
+	var map_controller := Global.game_manager.match_controller.map_controller
 	var building_owner := building.owner_player
 	
 	unit.setup(Vector2i(unit.global_position), map_controller, building_owner)

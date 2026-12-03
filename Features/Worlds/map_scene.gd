@@ -22,7 +22,7 @@ func setup_spawn_points() -> void:
 
 
 func setup_objects() -> void:
-	var map_controller := get_parent()
+	var map_controller := Global.game_manager.match_controller.map_controller
 	var targeted_func: Callable = map_controller.interactions._on_object_targeted
 	var all_mines: Array = mines.get_children()
 	if all_mines.size() <= 0:

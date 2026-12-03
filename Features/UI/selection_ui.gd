@@ -7,7 +7,7 @@ signal destroy_requested(buildings: Array[BaseBuilding])
 @onready var building_ui: Control = $Layout/BuildingUI
 @onready var unit_ui: Control = $Layout/UnitUI
 @onready var unit_grid: GridContainer = $Layout/UnitUI/Grid
-@onready var map_controller := get_parent().get_parent()
+@onready var map_controller := Global.game_manager.match_controller.map_controller
 
 var has_building := false
 var has_unit := false

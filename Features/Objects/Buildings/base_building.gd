@@ -24,13 +24,12 @@ func _ready() -> void:
 	
 	if object.selectable:
 		add_to_group("Selectable", true)
-	
-	increment_player_stat()
 
 
 func setup(player: Player) -> void:
 	owner_player = player
 	team = player.team
+	increment_player_stat()
 
 
 func _on_damaged() -> void:
@@ -105,7 +104,7 @@ func _process(_delta: float) -> void:
 
 
 func _on_placed(cells: Array[Vector2i]) -> void:
-	var map_controller := get_parent().get_parent()
+	var map_controller := Global.game_manager.match_controller.map_controller
 	var clicked_func: Callable = map_controller.selection._on_object_clicked
 	var targeted_func: Callable = map_controller.interactions._on_object_targeted
 	

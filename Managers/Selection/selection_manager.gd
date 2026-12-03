@@ -52,10 +52,12 @@ func remove_from_selection(object: BaseObject) -> void:
 	selected_objects.erase(object)
 
 
-func select_group(group: Array[Node]) -> void:
+func select_all_of_same_type(object_type: String) -> void:
 	clear_selection()
-	for object: BaseObject in group:
-		add_to_selection(object)
+	
+	for object: BaseObject in get_tree().get_nodes_in_group("Selectable"):
+		if can_select(object) and object.object.name == object_type:
+			add_to_selection(object)
 
 
 func select_single(object: BaseObject) -> void:
@@ -88,9 +90,12 @@ func _on_dragbox_released(rect: Rect2) -> void:
 
 
 func _on_object_clicked(object: BaseObject, event: InputEventMouseButton) -> void:
+	if not can_select(object):
+		return
+	
 	if event.double_click:
-		var group: StringName = object.object.get_group_name()
-		select_group(get_tree().get_nodes_in_group(group))
+		var type: String = object.object.name
+		select_all_of_same_type(type)
 	else:
 		if event.ctrl_pressed:
 			if not object in selected_objects:
