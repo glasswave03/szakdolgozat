@@ -44,11 +44,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event is InputEventKey:
 		if event.pressed and event.is_action_pressed("ui_cancel"):
-			if not placing_building: return
-			building_preview.call_deferred("queue_free")
-			building_preview = null
-			placing_building = false
-		
+			exit_preview()
+		#TODO: move these into UI buttons on peasant selected
 		if event.pressed and event.keycode == KEY_W:
 			if not placing_building:
 				building_preview = preview_building(
@@ -58,6 +55,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					mouse_pos
 					)
 				placing_building = true
+			
+			if not PlayerManager.local_player.can_buy(building_preview):
+				#exit_preview()
+				printerr("cannot afford building")
 		
 		if event.pressed and event.keycode == KEY_E:
 			if not placing_building:
@@ -68,6 +69,11 @@ func _unhandled_input(event: InputEvent) -> void:
 					mouse_pos
 					)
 				placing_building = true
+			
+			if not PlayerManager.local_player.can_buy(building_preview):
+				#exit_preview()
+				printerr("cannot afford building")
+			
 		
 		if event.pressed and event.keycode == KEY_R:
 			if not placing_building:
@@ -78,6 +84,11 @@ func _unhandled_input(event: InputEvent) -> void:
 					mouse_pos
 					)
 				placing_building = true
+			
+			if not PlayerManager.local_player.can_buy(building_preview):
+				#exit_preview()
+				printerr("cannot afford building")
+			
 
 
 func place_building(global_pos: Vector2) -> void:
@@ -119,13 +130,15 @@ func get_building_cells(global_pos: Vector2) -> Array[Vector2i]:
 
 
 func make_cells_solid(cells: Array[Vector2i]) -> void:
+	var map_controller := Global.game_manager.match_controller.map_controller
+	
 	for cell in cells:
 		print(cell)
 		tilemap.set_cell(cell, 0, BUILDING_GROUND_COORDS, 0)
 		
 		var tile_data := tilemap.get_cell_tile_data(cell)
 		if tile_data == null or not tile_data.get_custom_data("walkable"):
-			Global.game_manager.match_controller.astar_grid.set_point_solid(cell, true)
+			map_controller.astar_grid.set_point_solid(cell, true)
 	
 
 
@@ -140,8 +153,8 @@ func preview_building(scene: PackedScene, parent: Node, layer: TileMapLayer, _mo
 
 func _on_building_destroyed(building: BaseBuilding) -> void:
 	var counter := 0
-	print("building cells: ", building.occupied_cells)
-	print(tilemap.get_used_rect())
+	var map_controller := Global.game_manager.match_controller.map_controller
+	
 	for x in tilemap.get_used_rect().size.x:
 		for y in tilemap.get_used_rect().size.y:
 			if counter >= building.occupied_cells.size():
@@ -156,7 +169,15 @@ func _on_building_destroyed(building: BaseBuilding) -> void:
 			if tile_pos == cell:
 				var tile_data := tilemap.get_cell_tile_data(cell)
 				tilemap.set_cell(cell, 0, RUBBLE_COORDS, 0)
-				if tile_data == null or not tile_data.get_custom_data("walkable"):
-					Global.game_manager.match_controller.astar_grid.set_point_solid(cell, false)
+				if tile_data.get_custom_data("walkable"):
+					map_controller.astar_grid.set_point_solid(cell, false)
 				
 				counter += 1
+
+
+func exit_preview() -> void:
+	if not placing_building: return
+	
+	building_preview.call_deferred("queue_free")
+	building_preview = null
+	placing_building = false

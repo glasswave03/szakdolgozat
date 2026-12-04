@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://bipgfw7jtooh5" path="res://Features/Resources/peasant_combat_resource.tres" id="3_coot8"]
 [ext_resource type="Resource" uid="uid://cwbkutfou5yjh" path="res://Features/Resources/peasant_object_resource.tres" id="4_1s7ag"]
 [ext_resource type="Texture2D" uid="uid://ca66dlf4w6840" path="res://Assets/Sprites/atlas.png" id="5_c248c"]
+[ext_resource type="PackedScene" uid="uid://bp2s5hujrmufv" path="res://Features/Objects/Components/health_bar.tscn" id="6_3npmw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nthv2"]
 atlas = ExtResource("5_c248c")
@@ -13,12 +14,6 @@ margin = Rect2(2, 0, 0, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8c242"]
 size = Vector2(32, 32)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f6w88"]
-bg_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8bwep"]
-bg_color = Color(0, 1, 0, 1)
 
 [node name="Peasant" type="Area2D" unique_id=1546903729]
 script = ExtResource("1_5e6wr")
@@ -33,19 +28,7 @@ texture = SubResource("AtlasTexture_nthv2")
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=770254311]
 shape = SubResource("RectangleShape2D_8c242")
 
-[node name="HealthBar" type="ProgressBar" parent="." unique_id=631067907]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -10.0
-offset_top = 18.0
-offset_right = 10.0
-offset_bottom = 22.0
-grow_horizontal = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_f6w88")
-theme_override_styles/fill = SubResource("StyleBoxFlat_8bwep")
-show_percentage = false
-metadata/_edit_use_anchors_ = true
+[node name="HealthBar" parent="." unique_id=461290454 instance=ExtResource("6_3npmw")]
 
 [connection signal="damaged" from="." to="." method="_on_damaged"]
 [connection signal="death" from="." to="." method="_on_death"]

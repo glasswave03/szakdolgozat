@@ -6,7 +6,6 @@ const team := PlayerManager.Teams.TEAM_NEUTRAL
 
 var is_depleted: bool = false
 
-@onready var sprite: Sprite2D = $Sprite
 @onready var gold_amount: int = object.max_health
 
 

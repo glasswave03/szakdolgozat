@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bp2s5hujrmufv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f6w88"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8bwep"]
+bg_color = Color(0, 1, 0, 1)
+
+[node name="HealthBar" type="ProgressBar" unique_id=461290454]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -10.0
+offset_top = 18.0
+offset_right = 10.0
+offset_bottom = 22.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_f6w88")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8bwep")
+show_percentage = false
+metadata/_edit_use_anchors_ = true

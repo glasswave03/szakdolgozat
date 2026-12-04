@@ -89,6 +89,7 @@ building_menu={
 
 2d_physics/layer_1="Terrain"
 2d_physics/layer_2="Units"
+2d_physics/layer_3="GoldMine"
 
 [physics]
 

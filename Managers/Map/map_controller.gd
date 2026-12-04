@@ -33,7 +33,7 @@ func setup(_map: PackedScene) -> void:
 	
 	add_camera_controller()
 	
-	#TODO: formation should be handled by MovementService to be more dynamic and changeable
+	#TODO: formation should be settable instead of being hardcoded
 	formations = SquareFormation.new()
 	movement = MovementService.new(formations, astar_grid, tilemap)
 	dragbox = DragboxService.new(camera)
@@ -124,10 +124,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			for object: BaseObject in selection.selected_objects:
-				if object is BaseUnit:
-					object.target = null
-				
-				movement.move_selected(selection.selected_objects, mouse_pos)
+				if is_instance_valid(object): 
+					if object is BaseUnit:
+						object.target = null
+					
+					movement.move_selected(selection.selected_objects, mouse_pos)
 	
 	if event is InputEventKey:
 		if event.pressed:

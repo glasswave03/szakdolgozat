@@ -3,7 +3,7 @@ extends Control
 const SETTINGS_MENU: String = "res://Menus/settings_menu.tscn"
 
 func _on_play_pressed() -> void:
-	var players: Array[Player] = PlayerManager.make_players(2)
+	var players: Array[Player] = PlayerManager.make_players(3)
 	
 	PlayerManager.players.clear()
 	PlayerManager.add_players(players)

@@ -11,6 +11,9 @@ region = Rect2(192, 64, 64, 64)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8c242"]
 size = Vector2(64, 64)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_8c242"]
+radius = 256.0
+
 [node name="GoldMine" type="Area2D" unique_id=172779373]
 script = ExtResource("1_87faa")
 object = ExtResource("2_df5rl")
@@ -20,6 +23,12 @@ texture = SubResource("AtlasTexture_8c242")
 
 [node name="Shape" type="CollisionShape2D" parent="." unique_id=1771832967]
 shape = SubResource("RectangleShape2D_8c242")
+
+[node name="TooClose" type="Area2D" parent="." unique_id=42946112]
+collision_layer = 5
+
+[node name="Shape" type="CollisionShape2D" parent="TooClose" unique_id=1880318908]
+shape = SubResource("CircleShape2D_8c242")
 
 [connection signal="depleted" from="." to="." method="_on_depleted" flags=6]
 [connection signal="input_event" from="." to="." method="_on_input_event"]

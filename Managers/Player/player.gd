@@ -16,6 +16,15 @@ func get_stats_string() -> String:
 	return "Team " + str(team) + ": " + display_name + " has: " + str(buildings) + " buildings, " + \
 	str(units) + " units, " + str(gold) + " gold."
 
+
 func lose() -> void:
 	if units == 0 and buildings == 0:
 		lost.emit(self)
+
+
+func can_buy(thing: BaseObject) -> bool:
+	if thing in [BaseUnit, BaseBuilding]:
+		if thing.gold_cost <= gold:
+			return true
+	
+	return false
