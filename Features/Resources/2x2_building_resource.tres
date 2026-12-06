@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BuildingResource" format=3 uid="uid://1meajm25ydp1"]
+
+[ext_resource type="Script" uid="uid://ee72xshp8oxc" path="res://Features/Resources/building.gd" id="1_og2at"]
+
+[resource]
+script = ExtResource("1_og2at")
+size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://ee72xshp8oxc"

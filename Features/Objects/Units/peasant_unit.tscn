@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://df0kug833d165"]
 
 [ext_resource type="Script" uid="uid://coj654ocf6u3s" path="res://Features/Objects/Units/peasant_unit.gd" id="1_5e6wr"]
-[ext_resource type="Resource" uid="uid://bc7ckrqo5h6fo" path="res://Features/Resources/peasant_unit_resource.tres" id="2_3npmw"]
 [ext_resource type="Resource" uid="uid://bipgfw7jtooh5" path="res://Features/Resources/peasant_combat_resource.tres" id="3_coot8"]
 [ext_resource type="Resource" uid="uid://cwbkutfou5yjh" path="res://Features/Resources/peasant_object_resource.tres" id="4_1s7ag"]
 [ext_resource type="Texture2D" uid="uid://ca66dlf4w6840" path="res://Assets/Sprites/atlas.png" id="5_c248c"]
@@ -17,8 +16,10 @@ size = Vector2(32, 32)
 
 [node name="Peasant" type="Area2D" unique_id=1546903729]
 script = ExtResource("1_5e6wr")
-unit_resource = ExtResource("2_3npmw")
 combat_resource = ExtResource("3_coot8")
+move_speed = 150.0
+population = 1
+gold_cost = 10
 object = ExtResource("4_1s7ag")
 metadata/_custom_type_script = "uid://bn2vaamhphpjd"
 

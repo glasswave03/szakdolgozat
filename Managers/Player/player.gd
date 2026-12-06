@@ -9,12 +9,12 @@ var buildings: int = 0
 var units: int = 0
 var gold: int = 0
 var population: int = 0
-var max_population: int = 20
+var max_population: int = 5
 
 
 func get_stats_string() -> String:
 	return "Team " + str(team) + ": " + display_name + " has: " + str(buildings) + " buildings, " + \
-	str(units) + " units, " + str(gold) + " gold."
+	str(units) + " units, " + str(population) + "/" + str(max_population) + ", " + str(gold) + " gold."
 
 
 func lose() -> void:
@@ -22,9 +22,14 @@ func lose() -> void:
 		lost.emit(self)
 
 
-func can_buy(thing: BaseObject) -> bool:
-	if thing in [BaseUnit, BaseBuilding]:
-		if thing.gold_cost <= gold:
-			return true
+func can_afford(thing: BaseObject) -> bool:
+	if thing.gold_cost <= gold:
+		return true
 	
+	printerr("cannot afford ", thing.name)
 	return false
+
+
+func pay_for(thing: BaseObject) -> void:
+	gold -= thing.gold_cost
+	print(gold)

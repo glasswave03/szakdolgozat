@@ -1,16 +1,10 @@
 [gd_scene format=3 uid="uid://cmbxi6wkfm7sn"]
 
 [ext_resource type="Script" uid="uid://fdiwilntht0h" path="res://Features/Objects/Buildings/barracks_building.gd" id="1_rdxay"]
-[ext_resource type="Script" uid="uid://ee72xshp8oxc" path="res://Features/Resources/building.gd" id="2_ncr8o"]
+[ext_resource type="Resource" uid="uid://1meajm25ydp1" path="res://Features/Resources/2x2_building_resource.tres" id="2_1lq6d"]
 [ext_resource type="Script" uid="uid://cewmlxh0qog2d" path="res://Features/Resources/object.gd" id="2_u1e5c"]
 [ext_resource type="Texture2D" uid="uid://ca66dlf4w6840" path="res://Assets/Sprites/atlas.png" id="3_ncr8o"]
 [ext_resource type="PackedScene" uid="uid://bytrkgy72kydm" path="res://Features/Objects/Components/barracks_unit_factory.tscn" id="5_u1e5c"]
-
-[sub_resource type="Resource" id="Resource_rsn0r"]
-script = ExtResource("2_ncr8o")
-gold_cost = 200
-size = Vector2(64, 64)
-metadata/_custom_type_script = "uid://ee72xshp8oxc"
 
 [sub_resource type="Resource" id="Resource_pcj3k"]
 script = ExtResource("2_u1e5c")
@@ -35,7 +29,8 @@ bg_color = Color(0, 1, 0, 1)
 
 [node name="Barracks" type="Area2D" unique_id=1966122901]
 script = ExtResource("1_rdxay")
-building_res = SubResource("Resource_rsn0r")
+building_res = ExtResource("2_1lq6d")
+gold_cost = 200
 object = SubResource("Resource_pcj3k")
 metadata/_custom_type_script = "uid://ra6knyinp1ee"
 

@@ -3,8 +3,9 @@ class_name BaseUnit extends BaseObject
 
 signal target_position_update_requested(from: BaseUnit, to: BaseObject)
 
-@export var unit_resource: Resource
 @export var combat_resource: Resource
+@export var move_speed: float
+@export var population: int
 
 var is_set_up: bool = false
 var target: BaseObject = null
@@ -15,7 +16,6 @@ var current_path: PackedVector2Array
 var current_path_index: int
 var team: PlayerManager.Teams
 
-@onready var move_speed: float = unit_resource.move_speed
 @onready var attack_damage: float = combat_resource.attack_damage
 @onready var attack_rate: float = combat_resource.attack_rate
 @onready var attack_range: float = combat_resource.attack_range
@@ -132,26 +132,16 @@ func _on_death() -> void:
 func increment_player_stat() -> void:
 	if owner_player != null:
 		owner_player.units += 1
+		owner_player.population += population
 		print(owner_player.get_stats_string())
 	else:
-		printerr(name, " has no owner!")
+		printerr(object.name, " has no owner!")
 
 
 func decrement_player_stat() -> void:
 	if owner_player != null:
 		owner_player.units -= 1
+		owner_player.population -= population
 		print(owner_player.get_stats_string())
 	else:
-		printerr(name, " has no owner!")
-
-
-static func create_unit() -> BaseUnit:
-	const SCENE: PackedScene = preload("res://Features/Objects/Units/base_unit.tscn")
-	var new_unit: BaseUnit = SCENE.instantiate()
-	var unit_res: Resource = load("res://Features/Resources/peasant_unit_resource.tres")
-	var combat_res: Resource = load("res://Features/Resources/peasant_combat_resource.tres")
-	var object_res: Resource = load("res://Features/Resources/peasant_object_resource.tres")
-	new_unit.unit_resource = unit_res
-	new_unit.combat_resource = combat_res
-	new_unit.object = object_res
-	return new_unit
+		printerr(object.name, " has no owner!")

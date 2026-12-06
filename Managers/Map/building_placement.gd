@@ -40,11 +40,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not placing_building: return
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			if not building_preview.is_overlapping:
+				PlayerManager.local_player.pay_for(building_preview)
 				place_building(mouse_pos)
 	
 	if event is InputEventKey:
 		if event.pressed and event.is_action_pressed("ui_cancel"):
-			exit_preview()
+			if placing_building:
+				exit_preview()
 		#TODO: move these into UI buttons on peasant selected
 		if event.pressed and event.keycode == KEY_W:
 			if not placing_building:
@@ -56,9 +58,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					)
 				placing_building = true
 			
-			if not PlayerManager.local_player.can_buy(building_preview):
-				#exit_preview()
-				printerr("cannot afford building")
+			if not PlayerManager.local_player.can_afford(building_preview):
+				exit_preview()
 		
 		if event.pressed and event.keycode == KEY_E:
 			if not placing_building:
@@ -70,10 +71,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					)
 				placing_building = true
 			
-			if not PlayerManager.local_player.can_buy(building_preview):
-				#exit_preview()
-				printerr("cannot afford building")
-			
+			if not PlayerManager.local_player.can_afford(building_preview):
+				exit_preview()
 		
 		if event.pressed and event.keycode == KEY_R:
 			if not placing_building:
@@ -84,11 +83,9 @@ func _unhandled_input(event: InputEvent) -> void:
 					mouse_pos
 					)
 				placing_building = true
-			
-			if not PlayerManager.local_player.can_buy(building_preview):
-				#exit_preview()
-				printerr("cannot afford building")
-			
+#			
+			if not PlayerManager.local_player.can_afford(building_preview):
+				exit_preview()
 
 
 func place_building(global_pos: Vector2) -> void:
@@ -176,8 +173,6 @@ func _on_building_destroyed(building: BaseBuilding) -> void:
 
 
 func exit_preview() -> void:
-	if not placing_building: return
-	
 	building_preview.call_deferred("queue_free")
 	building_preview = null
 	placing_building = false

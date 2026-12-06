@@ -4,28 +4,30 @@
 class_name MatchController extends Node
 
 var map_controller: MapController
-var selected_map_scene: Dictionary[String, PackedScene] = {
-	"test_map": preload("res://Features/Worlds/map1.tscn"),
-	"small_map": preload("res://Features/Worlds/map2.tscn"),
-	
-}
+var map_scenes: Array[PackedScene] = [
+	load("res://Features/Worlds/map1.tscn"),
+	load("res://Features/Worlds/map2.tscn"),
+]
 
 
 func _ready() -> void:
 	PlayerManager.one_player_remaining.connect(match_finished)
 
 
-func setup_match(players: Array[Player]) -> bool:
+func setup_match(players: Array[Player], map_id: int) -> bool:
+	if players.size() <= 1:
+		return false
+	
 	map_controller = MapController.new()
 	add_child(map_controller)
 	
-	var map_scene: PackedScene = selected_map_scene.get("test_map")
+	var map_scene: PackedScene = map_scenes.get(map_id)
 	map_controller.setup(map_scene)
-
+	
 	var map := map_controller.map
 	
-	if players.size() <= 1 or players.size() > map.settings.max_players:
-		call_deferred("queue_free")
+	if players.size() > map.settings.max_players:
+		map_controller.call_deferred("queue_free")
 		return false
 	
 	for i in players.size():
@@ -33,7 +35,8 @@ func setup_match(players: Array[Player]) -> bool:
 		players[i].gold = map.settings.starting_gold
 		
 		map_controller.spawn_starting_peasants(players[i], i)
-		
+	
+	Global.game_manager.current_scene = self
 	
 	return true
 

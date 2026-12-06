@@ -1,18 +1,11 @@
 extends Control
 
 const SETTINGS_MENU: String = "res://Menus/settings_menu.tscn"
+const LOBBY_MENU: String = "res://Menus/lobby_menu.tscn"
+
 
 func _on_play_pressed() -> void:
-	var players: Array[Player] = PlayerManager.make_players(3)
-	
-	PlayerManager.players.clear()
-	PlayerManager.add_players(players)
-	
-	if Global.game_manager.start_match(players):
-		queue_free()
-		print("Starting match!")
-	else:
-		printerr("Cannot start game! Maybe too few players?")
+	Global.game_manager.change_scene(LOBBY_MENU)
 
 
 func _on_settings_pressed() -> void:

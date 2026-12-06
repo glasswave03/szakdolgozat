@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://epcndduay2sp"]
 
 [ext_resource type="Script" uid="uid://b4nd4s7vypa3i" path="res://Features/Objects/Units/warrior_unit.gd" id="1_wkpx5"]
-[ext_resource type="Resource" uid="uid://dtifc2731b5t2" path="res://Features/Resources/warrior_unit_resource.tres" id="2_44ynn"]
 [ext_resource type="Resource" uid="uid://ba0edyv5ucu6i" path="res://Features/Resources/warrior_combat_resource.tres" id="3_ari8m"]
 [ext_resource type="Resource" uid="uid://cvpyhbfo2u7ds" path="res://Features/Resources/warrior_object_resource.tres" id="3_oir68"]
 [ext_resource type="Texture2D" uid="uid://ca66dlf4w6840" path="res://Assets/Sprites/atlas.png" id="5_1waid"]
@@ -24,8 +23,10 @@ radius = 128.0
 
 [node name="WarriorUnit" type="Area2D" unique_id=1991387416]
 script = ExtResource("1_wkpx5")
-unit_resource = ExtResource("2_44ynn")
 combat_resource = ExtResource("3_ari8m")
+move_speed = 250.0
+population = 2
+gold_cost = 50
 object = ExtResource("3_oir68")
 metadata/_custom_type_script = "uid://bn2vaamhphpjd"
 

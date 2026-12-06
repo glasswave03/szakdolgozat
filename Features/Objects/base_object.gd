@@ -6,6 +6,7 @@ signal damaged
 signal clicked(object: BaseObject, event: InputEventMouseButton)
 signal targeted(object: BaseObject)
 
+@export var gold_cost: int = 0
 @export var object: Resource
 var owner_player: Player = null
 var health: float:

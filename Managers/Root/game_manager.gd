@@ -23,12 +23,9 @@ func _process(delta: float) -> void:
 		fps_label.text = "FPS: " + str(Engine.get_frames_per_second())
 
 
-func start_match(players: Array[Player]) -> bool:
+func add_match_controller() -> void:
 	match_controller = MatchController.new()
 	add_child(match_controller)
-	current_scene = match_controller
-	
-	return match_controller.setup_match(players)
 
 
 func end_match() -> void:

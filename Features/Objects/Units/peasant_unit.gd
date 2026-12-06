@@ -112,11 +112,9 @@ static func create_unit() -> PeasantUnit:
 	const SCENE = preload("res://Features/Objects/Units/peasant_unit.tscn")
 	
 	var new_unit: PeasantUnit = SCENE.instantiate()
-	var unit_res: Resource = load("res://Features/Resources/peasant_unit_resource.tres")
 	var combat_res: Resource = load("res://Features/Resources/peasant_combat_resource.tres")
 	var object_res: Resource = load("res://Features/Resources/peasant_object_resource.tres")
 	
-	new_unit.unit_resource = unit_res
 	new_unit.combat_resource = combat_res
 	new_unit.object = object_res
 	

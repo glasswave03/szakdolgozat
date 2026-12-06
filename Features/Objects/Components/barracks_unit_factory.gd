@@ -12,6 +12,14 @@ func queue_unit() -> void:
 		return
 	
 	var unit: WarriorUnit = create_warrior()
+	var has_pop: bool = PlayerManager.local_player.population <= PlayerManager.local_player.max_population + unit.population
+	
+	if not PlayerManager.local_player.can_afford(unit) or not has_pop:
+		unit.queue_free()
+		print("population situation: ", has_pop)
+		return
+	else:
+		PlayerManager.local_player.pay_for(unit)
 	
 	spawn_queue.push_back(unit)
 	print("queued warrior")

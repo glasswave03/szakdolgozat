@@ -12,6 +12,15 @@ func queue_unit() -> void:
 		return
 	
 	var unit: PeasantUnit = create_peasant()
+	var queued_pop: int = unit.population * spawn_queue.size() + unit.population
+	var has_pop: bool = PlayerManager.local_player.population + queued_pop <= PlayerManager.local_player.max_population
+	
+	print("pop*size= ", queued_pop)
+	if not PlayerManager.local_player.can_afford(unit) or not has_pop:
+		unit.queue_free()
+		return
+	else:
+		PlayerManager.local_player.pay_for(unit)
 	
 	spawn_queue.push_back(unit)
 	print("queued peasant")

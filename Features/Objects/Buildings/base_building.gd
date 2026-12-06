@@ -76,7 +76,7 @@ func increment_player_stat() -> void:
 		owner_player.buildings += 1
 		print(owner_player.get_stats_string())
 	else:
-		printerr(name, " has no owner!")
+		printerr(object.name, " has no owner!")
 
 
 func decrement_player_stat() -> void:
@@ -84,7 +84,7 @@ func decrement_player_stat() -> void:
 		owner_player.buildings -= 1
 		print(owner_player.get_stats_string())
 	else:
-		printerr(name, " has no owner!")
+		printerr(object.name, " has no owner!")
 
 @abstract func has_unit_factory() -> bool
 
