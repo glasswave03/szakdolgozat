@@ -42,10 +42,6 @@ text = "Start match"
 layout_mode = 2
 columns = 2
 
-[node name="AddButton" type="Button" parent="VBoxContainer/GridContainer" unique_id=1845136937]
-layout_mode = 2
-text = "Add bot player"
-
 [node name="MapSelector" type="OptionButton" parent="VBoxContainer/GridContainer" unique_id=1826679833]
 layout_mode = 2
 selected = 0
@@ -54,6 +50,10 @@ popup/item_0/text = "Large map"
 popup/item_0/id = 0
 popup/item_1/text = "Small map"
 popup/item_1/id = 1
+
+[node name="AddButton" type="Button" parent="VBoxContainer/GridContainer" unique_id=1845136937]
+layout_mode = 2
+text = "Add bot player"
 
 [node name="Label" type="Label" parent="VBoxContainer/GridContainer" unique_id=1115422136]
 layout_mode = 2
@@ -74,6 +74,5 @@ text = "Back to main menu"
 
 [connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/GridContainer/AddButton" to="." method="_on_add_button_pressed"]
-[connection signal="item_selected" from="VBoxContainer/GridContainer/MapSelector" to="." method="_on_map_selector_item_selected"]
 [connection signal="item_selected" from="VBoxContainer/GridContainer/PlayersList" to="." method="_on_players_list_item_selected"]
 [connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

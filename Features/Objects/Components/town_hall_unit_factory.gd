@@ -15,7 +15,6 @@ func queue_unit() -> void:
 	var queued_pop: int = unit.population * spawn_queue.size() + unit.population
 	var has_pop: bool = PlayerManager.local_player.population + queued_pop <= PlayerManager.local_player.max_population
 	
-	print("pop*size= ", queued_pop)
 	if not PlayerManager.local_player.can_afford(unit) or not has_pop:
 		unit.queue_free()
 		return

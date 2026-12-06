@@ -17,6 +17,7 @@ func _on_start_button_pressed() -> void:
 	selected_map_id = map_selector.get_selected_id()
 	
 	PlayerManager.players.clear()
+	PlayerManager.local_player = null
 	PlayerManager.add_players(players)
 	
 	if Global.game_manager.match_controller.setup_match(players, selected_map_id):
@@ -39,7 +40,3 @@ func _on_players_list_item_selected(index: int) -> void:
 
 func _on_back_button_pressed() -> void:
 	Global.game_manager.change_scene(MAIN_MENU)
-
-
-func _on_map_selector_item_selected(index: int) -> void:
-	pass # Replace with function body.

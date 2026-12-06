@@ -32,4 +32,4 @@ func can_afford(thing: BaseObject) -> bool:
 
 func pay_for(thing: BaseObject) -> void:
 	gold -= thing.gold_cost
-	print(gold)
+	print("current gold: ", gold)
