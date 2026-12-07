@@ -125,4 +125,14 @@ func _on_area_entered(area: Node2D) -> void:
 func _on_area_exited(area: Node2D) -> void:
 	overlap_counter -= 1
 	print("overlap exited: ", area)
+
+
+func _on_body_entered(body: Node2D) -> void:
+	overlap_counter += 1
+	print("overlapping with ", overlap_counter, " objects, detected ", body)
+
+
+func _on_body_exited(body: Node2D) -> void:
+	overlap_counter -= 1
+	print("overlap exited: ", body)
 #endregion

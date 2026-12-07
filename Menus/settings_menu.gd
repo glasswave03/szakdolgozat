@@ -1,9 +1,6 @@
 extends Control
 class_name Settings
 
-const MAIN_MENU: String = "res://Menus/main_menu.tscn"
-
-
 var unsaved_settings: Dictionary = {}
 
 @onready var popup: Popup = $Popup
@@ -85,7 +82,7 @@ func _on_dont_button_pressed() -> void:
 func _go_to_main_menu() -> void:
 	unsaved_settings.clear()
 	
-	Global.game_manager.change_scene(MAIN_MENU)
+	Global.game_manager.change_scene(Global.MAIN_MENU)
 
 
 func initialize_settings() -> void:

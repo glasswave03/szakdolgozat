@@ -15,7 +15,3 @@ func _on_spawn_requested() -> void:
 
 func has_unit_factory() -> bool:
 	return is_instance_valid(unit_factory)
-
-
-func _on_body_entered(body: Node2D) -> void:
-	print(body, " entered town hall")

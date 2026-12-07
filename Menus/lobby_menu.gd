@@ -1,7 +1,5 @@
 extends Control
 
-const MAIN_MENU: String = "res://Menus/main_menu.tscn"
-
 @onready var players_list: ItemList = $VBoxContainer/GridContainer/PlayersList
 @onready var map_selector: OptionButton = $VBoxContainer/GridContainer/MapSelector
 
@@ -39,4 +37,5 @@ func _on_players_list_item_selected(index: int) -> void:
 
 
 func _on_back_button_pressed() -> void:
-	Global.game_manager.change_scene(MAIN_MENU)
+	Global.game_manager.match_controller.queue_free()
+	Global.game_manager.change_scene(Global.MAIN_MENU)

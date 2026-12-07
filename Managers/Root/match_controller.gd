@@ -37,10 +37,10 @@ func setup_match(players: Array[Player], map_id: int) -> bool:
 		map_controller.spawn_starting_peasants(players[i], i)
 	
 	Global.game_manager.current_scene = self
+	get_tree().paused = false
 	
 	return true
 
 
 func match_finished() -> void:
-	#TODO: victory screen
 	Global.game_manager.end_match()

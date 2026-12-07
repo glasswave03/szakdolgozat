@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://k3djstmlrtdl"]
+
+[ext_resource type="Script" uid="uid://dfcb7qlb12txy" path="res://Features/Objects/Units/arrow.gd" id="1_npmgv"]
+[ext_resource type="Texture2D" uid="uid://ca66dlf4w6840" path="res://Assets/Sprites/atlas.png" id="1_vo64b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54x1v"]
+atlas = ExtResource("1_vo64b")
+region = Rect2(0, 256, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8c242"]
+size = Vector2(14, 3)
+
+[node name="Arrow" type="Area2D" unique_id=519785857]
+script = ExtResource("1_npmgv")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=950055335]
+texture = SubResource("AtlasTexture_54x1v")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1026625754]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_8c242")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

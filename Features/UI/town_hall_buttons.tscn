@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bhdb1r3xrrgs2"]
+
+[node name="TownHallButtons" type="GridContainer" unique_id=326012820]
+columns = 2
+
+[node name="SpawnPeasantButton" type="Button" parent="." unique_id=1139517082]
+layout_mode = 2
+text = "Spawn peasant"
+
+[node name="DestroyButton" type="Button" parent="." unique_id=263493813]
+layout_mode = 2
+text = "Destroy"

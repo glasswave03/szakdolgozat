@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://b30gwlk6y5pvn"]
+
+[ext_resource type="Script" uid="uid://ukkgi6or324d" path="res://Features/Objects/Units/archer_unit.gd" id="1_vyyes"]
+[ext_resource type="Resource" uid="uid://brciklgmnfmeq" path="res://Features/Resources/archer_combat_resource.tres" id="2_54x1v"]
+[ext_resource type="Resource" uid="uid://dttau006edpw3" path="res://Features/Resources/archer_object_resource.tres" id="3_fi4nc"]
+[ext_resource type="Texture2D" uid="uid://ca66dlf4w6840" path="res://Assets/Sprites/atlas.png" id="4_t2ouh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5kjn"]
+atlas = ExtResource("4_t2ouh")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_38022"]
+size = Vector2(32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jiftq"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8b68i"]
+bg_color = Color(0, 1, 0, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q5kjn"]
+radius = 128.0
+
+[node name="ArcherUnit" type="Area2D" unique_id=905571777]
+script = ExtResource("1_vyyes")
+combat_resource = ExtResource("2_54x1v")
+move_speed = 200.0
+population = 2
+spawn_time = 3.0
+gold_cost = 60
+object = ExtResource("3_fi4nc")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=168595599]
+texture = SubResource("AtlasTexture_q5kjn")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=875464779]
+shape = SubResource("RectangleShape2D_38022")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1335585343]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -10.0
+offset_top = 18.0
+offset_right = 10.0
+offset_bottom = 22.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_jiftq")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8b68i")
+show_percentage = false
+metadata/_edit_use_anchors_ = true
+
+[node name="Detection" type="Area2D" parent="." unique_id=1155056113]
+collision_layer = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Detection" unique_id=1725091711]
+shape = SubResource("CircleShape2D_q5kjn")
+
+[connection signal="damaged" from="." to="." method="_on_damaged"]
+[connection signal="death" from="." to="." method="_on_death"]
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="area_entered" from="Detection" to="." method="_on_detection_area_entered"]
+[connection signal="area_exited" from="Detection" to="." method="_on_detection_area_exited"]

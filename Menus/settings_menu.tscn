@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://covod33216a8g" path="res://Menus/settings_menu.gd" id="1_3ebxb"]
 
 [node name="SettingsMenu" type="Control" unique_id=1229616044]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

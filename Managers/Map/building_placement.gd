@@ -97,7 +97,6 @@ func place_building(global_pos: Vector2) -> void:
 	#make_cells_solid(cells)
 	
 	building_preview.setup(PlayerManager.local_player)
-	print("owner: ", building_preview.owner_player)
 	building_preview.placed.emit(cells)
 	building_preview.modulate = Color.WHITE
 	building_preview.death.connect(_on_building_destroyed.bind(building_preview))

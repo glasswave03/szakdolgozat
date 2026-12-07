@@ -19,6 +19,7 @@ script = ExtResource("1_5e6wr")
 combat_resource = ExtResource("3_coot8")
 move_speed = 150.0
 population = 1
+spawn_time = 1.0
 gold_cost = 10
 object = ExtResource("4_1s7ag")
 metadata/_custom_type_script = "uid://bn2vaamhphpjd"

@@ -1,16 +1,12 @@
-extends Node
-class_name State
+@abstract
+class_name State extends Node
 
 signal state_changed
 
-func enter() -> void:
-	pass
+@abstract func enter() -> void
 
-func exit() -> void:
-	pass
+@abstract func exit() -> void
 
-func update(_delta: float) -> void:
-	pass
+@abstract func update(_delta: float) -> void
 
-func physics_update(_delta: float) -> void:
-	pass
+@abstract func physics_update(_delta: float) -> void

@@ -1,6 +1,11 @@
 extends Node
 
-const save_location = "user://save.json"
+const MAIN_MENU: String = "res://Menus/main_menu.tscn"
+const SETTINGS_MENU: String = "res://Menus/settings_menu.tscn"
+const LOBBY_MENU: String = "res://Menus/lobby_menu.tscn"
+const GAMEOVER_MENU: String = "res://Menus/game_over_menu.tscn"
+
+const SaveLocation = "user://save.json"
 const SettingsPath = "user://settings.json"
 
 var game_manager: GameManager
@@ -16,13 +21,13 @@ func _ready() -> void:
 
 
 func _save() -> void:
-	var file := FileAccess.open(save_location, FileAccess.WRITE)
+	var file := FileAccess.open(SaveLocation, FileAccess.WRITE)
 	file.store_var(contents_to_save.duplicate())
 	file.close()
 
 
 func _load() -> void:
-	var file := FileAccess.open(save_location, FileAccess.READ)
+	var file := FileAccess.open(SaveLocation, FileAccess.READ)
 	if file == null:
 		printerr("File could not be opened: ", FileAccess.get_open_error())
 		return

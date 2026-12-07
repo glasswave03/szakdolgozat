@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cesn3ccr2dqsj" path="res://Menus/lobby_menu.gd" id="1_gtnpo"]
 
 [node name="LobbyMenu" type="Control" unique_id=1305180482]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -44,6 +45,7 @@ columns = 2
 
 [node name="MapSelector" type="OptionButton" parent="VBoxContainer/GridContainer" unique_id=1826679833]
 layout_mode = 2
+size_flags_horizontal = 3
 selected = 0
 item_count = 2
 popup/item_0/text = "Large map"
@@ -53,15 +55,18 @@ popup/item_1/id = 1
 
 [node name="AddButton" type="Button" parent="VBoxContainer/GridContainer" unique_id=1845136937]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Add bot player"
 
 [node name="Label" type="Label" parent="VBoxContainer/GridContainer" unique_id=1115422136]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Players:"
+horizontal_alignment = 2
 
 [node name="PlayersList" type="ItemList" parent="VBoxContainer/GridContainer" unique_id=915033964]
 layout_mode = 2
+size_flags_horizontal = 3
 auto_width = true
 auto_height = true
 item_count = 1

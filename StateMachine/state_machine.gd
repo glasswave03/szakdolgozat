@@ -15,14 +15,6 @@ var is_active := true:
 @onready var _state_name: StringName = _state.name
 
 
-func _init() -> void:
-	add_to_group("state_machine")
-
-
-func _enter_tree() -> void:
-	print("this happens before the ready method!")
-
-
 func _ready() -> void:
 	state_changed.connect(_on_state_changed)
 	_state.enter()
@@ -62,5 +54,5 @@ func set_state(value: Node) -> void:
 
 
 func _on_state_changed(_previous: State, _new: State) -> void:
-	print("state changed")
-	state_changed.emit()
+	print("state changed: ", _previous, " -> ", _new)
+	state_changed.emit(_previous, _new)

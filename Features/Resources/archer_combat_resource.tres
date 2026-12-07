@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CombatResource" format=3 uid="uid://brciklgmnfmeq"]
+
+[ext_resource type="Script" uid="uid://dafmwb6b4etsf" path="res://Features/Resources/combat.gd" id="1_o8ixe"]
+
+[resource]
+script = ExtResource("1_o8ixe")
+attack_damage = 2.0
+attack_rate = 1.0
+attack_range = 128.0
+armor = 1.0
+metadata/_custom_type_script = "uid://dafmwb6b4etsf"

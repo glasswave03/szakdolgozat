@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bea0p3lgsruqh"]
 
+[ext_resource type="Script" uid="uid://0oviid6tptnx" path="res://Features/Objects/Components/unit_factory_component.gd" id="1_v1250"]
 [ext_resource type="Texture2D" uid="uid://ca66dlf4w6840" path="res://Assets/Sprites/atlas.png" id="2_v1250"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8c242"]
@@ -7,6 +8,7 @@ atlas = ExtResource("2_v1250")
 region = Rect2(0, 128, 32, 32)
 
 [node name="UnitFactory" type="Node2D" unique_id=1918330481]
+script = ExtResource("1_v1250")
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=711572550]
 one_shot = true
@@ -27,7 +29,6 @@ mouse_filter = 2
 max_value = 1.0
 
 [node name="RallyPoint" type="Sprite2D" parent="." unique_id=1154899531]
-scale = Vector2(0.2, 0.2)
 texture = SubResource("AtlasTexture_8c242")
 
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

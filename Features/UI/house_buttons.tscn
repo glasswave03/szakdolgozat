@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bjblhh6bitsmm"]
+
+[node name="HouseButtons" type="GridContainer" unique_id=1208731671]
+
+[node name="DestroyButton" type="Button" parent="." unique_id=1507278392]
+layout_mode = 2
+text = "Destroy"

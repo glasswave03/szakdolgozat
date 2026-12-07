@@ -1,5 +1,7 @@
 class_name WarriorUnit extends BaseUnit
 
+@onready var detection: Area2D = $Detection
+
 
 func _ready() -> void:
 	super()
@@ -15,7 +17,7 @@ static func create_unit() -> WarriorUnit:
 	new_unit.object = object_res
 	return new_unit
 
-#TODO: have a UI button to turn off detection
+
 func _on_detection_area_entered(area: Area2D) -> void:
 	if area is BaseUnit:
 		if area.team != team and (target == null or not is_instance_valid(target)):
@@ -36,3 +38,20 @@ func _on_area_entered(area: Area2D) -> void:
 func _on_area_exited(area: Area2D) -> void:
 	if area == target:
 		target = null
+
+
+func target_check() -> void:
+	if target == self or target is GoldMine or not is_instance_valid(target):
+		print("invalid target, setting target to null")
+		target = null
+		return
+	
+	if target.team == team:
+		target_position_update_requested.emit(self, target)
+		return
+	
+	if global_position.distance_to(target.global_position) > attack_range:
+		target_position_update_requested.emit(self, target)
+	elif attack_cooldown <= 0:
+		target.take_damage(attack_damage)
+		attack_cooldown = attack_rate

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dtdfset6c4pw3" path="res://Menus/main_menu.gd" id="1_7y4d3"]
 
 [node name="MainMenu" type="Control" unique_id=169445803]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

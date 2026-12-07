@@ -6,6 +6,7 @@ signal target_position_update_requested(from: BaseUnit, to: BaseObject)
 @export var combat_resource: Resource
 @export var move_speed: float
 @export var population: int
+@export var spawn_time: float
 
 var is_set_up: bool = false
 var target: BaseObject = null
@@ -89,21 +90,7 @@ func set_path(path: PackedVector2Array) -> void:
 	#TODO: animations
 
 
-func target_check() -> void:
-	if target == self or target is GoldMine or not is_instance_valid(target):
-		print("invalid target, setting target to null")
-		target = null
-		return
-	
-	if target.team == team:
-		target_position_update_requested.emit(self, target)
-		return
-	
-	if global_position.distance_to(target.global_position) > attack_range:
-		target_position_update_requested.emit(self, target)
-	elif attack_cooldown <= 0:
-		target.take_damage(attack_damage)
-		attack_cooldown = attack_rate
+@abstract func target_check() -> void
 
 
 func take_damage(amount: float) -> void:

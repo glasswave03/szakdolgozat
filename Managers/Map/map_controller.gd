@@ -102,8 +102,11 @@ func make_ui() -> void:
 	
 	ui_actions = UIActionService.new()
 	
-	ui.spawn_requested.connect(ui_actions.spawn_units_at_selected_buildings)
+	ui.spawn_peasant_requested.connect(ui_actions.spawn_peasant)
+	ui.spawn_warrior_requested.connect(ui_actions.spawn_warrior)
+	ui.spawn_archer_requested.connect(ui_actions.spawn_archer)
 	ui.destroy_requested.connect(ui_actions.destroy_selected_buildings)
+	ui.detection_toggle_requested.connect(ui_actions.toggle_detection)
 
 
 func spawn_starting_peasants(player: Player, counter: int) -> void:
@@ -112,7 +115,7 @@ func spawn_starting_peasants(player: Player, counter: int) -> void:
 		var local_pos := map.tilemap.to_local(peasant.global_position)
 		var tile_pos := map.tilemap.local_to_map(local_pos)
 		
-		peasant.global_position = map.spawn_points[counter - 1]
+		peasant.global_position = map.spawn_points[counter]
 		peasant.setup(tile_pos, self, player)
 		
 		map.add_child(peasant, true)
@@ -138,11 +141,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		if OS.has_feature("debug"):
 			if event.pressed and event.keycode == KEY_Q:
 				map.add_child(debug_spawn_warrior(mouse_pos))
+			if event.pressed and event.keycode == KEY_A:
+				map.add_child(debug_spawn_archer(mouse_pos))
 
 
 func debug_spawn_warrior(mouse_pos: Vector2) -> WarriorUnit:
 	var unit_scene := load("res://Features/Objects/Units/warrior_unit.tscn")
 	var new_unit: WarriorUnit = unit_scene.instantiate()
+	var player := PlayerManager.local_player
+	
+	new_unit.setup(tilemap.to_local(tilemap.local_to_map(mouse_pos)), self, player)
+	new_unit.global_position = mouse_pos
+	
+	return new_unit
+
+
+func debug_spawn_archer(mouse_pos: Vector2) -> ArcherUnit:
+	var unit_scene := load("res://Features/Objects/Units/archer_unit.tscn")
+	var new_unit: ArcherUnit = unit_scene.instantiate()
 	var player := PlayerManager.local_player
 	
 	new_unit.setup(tilemap.to_local(tilemap.local_to_map(mouse_pos)), self, player)

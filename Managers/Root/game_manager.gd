@@ -1,7 +1,6 @@
 class_name GameManager extends Node
 
 const FPS_TIMER_LIMIT: float = 1.0
-const MAIN_MENU: String = "res://Menus/main_menu.tscn"
 
 @export var scene: Node
 
@@ -29,7 +28,7 @@ func add_match_controller() -> void:
 
 
 func end_match() -> void:
-	change_scene(MAIN_MENU)
+	change_scene(Global.GAMEOVER_MENU)
 	print("Match ended, returning to main menu")
 
 

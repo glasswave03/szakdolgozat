@@ -79,7 +79,8 @@ func _on_dragbox_released(rect: Rect2) -> void:
 	var objects: Array[BaseObject] = []
 	
 	selected_rect = rect
-	
+	#TODO: if the selection has units, only select units
+	#TODO: if the selection doesnt have units and has multiple buildings, only select the first building
 	for object: BaseObject in get_tree().get_nodes_in_group("Selectable"):
 		if can_select(object) and object.select_mode:
 			objects.append(object)
