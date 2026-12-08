@@ -109,19 +109,68 @@ func place_building(global_pos: Vector2) -> void:
 	placing_building = false
 
 
+func place_building_for_player(
+		scene: PackedScene,
+		player: Player,
+		cell_coords: Vector2i
+	) -> BaseBuilding:
+	var building := scene.instantiate() as BaseBuilding
+	if building == null:
+		return null
+
+	if player.gold < building.gold_cost:
+		building.free()
+		return null
+
+	var cells := get_building_cells_at(cell_coords, building)
+	var map_controller := Global.game_manager.match_controller.map_controller
+	for cell: Vector2i in cells:
+		if not map_controller.astar_grid.is_in_boundsv(cell):
+			building.free()
+			return null
+		if map_controller.astar_grid.is_point_solid(cell):
+			building.free()
+			return null
+
+	var tile_center := tilemap.map_to_local(cell_coords)
+	var size: Vector2 = building.building_res.size
+	var half_tile: Vector2 = tilemap.tile_set.tile_size / 2
+	var offset := Vector2(size.x / 2, size.y / 2) - half_tile
+	building.position = tile_center + offset
+	map.add_child(building)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+
+	if building.overlap_counter > 0 or player.gold < building.gold_cost:
+		building.queue_free()
+		return null
+
+	player.pay_for(building)
+	building.setup(player)
+	building.placed.emit(cells)
+	building.modulate = Color.WHITE
+	building.death.connect(_on_building_destroyed.bind(building))
+
+	if building.has_unit_factory():
+		building.unit_factory.unit_spawned.connect(map_controller.movement._on_unit_spawned)
+
+	return building
+
+
 func get_building_cells(global_pos: Vector2) -> Array[Vector2i]:
 	var local_pos: Vector2 = map.tilemap.to_local(global_pos)
 	var coords: Vector2i = map.tilemap.local_to_map(local_pos)
-	var tilesize: Vector2i = building_preview.building_res.calculate_tilesize()
+	return get_building_cells_at(coords, building_preview)
+
+
+func get_building_cells_at(coords: Vector2i, building: BaseBuilding) -> Array[Vector2i]:
+	var tilesize: Vector2i = building.building_res.calculate_tilesize()
 	var cells: Array[Vector2i] = []
-	
-	for x in tilemap.get_used_rect().size.x:
-		for y in tilemap.get_used_rect().size.y:
-			if x >= 0 and x < tilesize.x and y >= 0 and y < tilesize.y:
-				var cell_coords := Vector2i(coords.x + x, coords.y + y)
-				
-				cells.append(cell_coords)
-	
+
+	for x in tilesize.x:
+		for y in tilesize.y:
+			cells.append(Vector2i(coords.x + x, coords.y + y))
+
 	return cells
 
 

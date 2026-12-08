@@ -13,6 +13,10 @@ func _ready() -> void:
 func _on_start_button_pressed() -> void:
 	var players: Array[Player] = PlayerManager.make_players(players_list.item_count)
 	selected_map_id = map_selector.get_selected_id()
+
+	for i in players.size():
+		players[i].display_name = players_list.get_item_text(i)
+		players[i].is_ai = players[i].display_name.begins_with("BOT")
 	
 	PlayerManager.players.clear()
 	PlayerManager.local_player = null

@@ -121,6 +121,23 @@ func spawn_starting_peasants(player: Player, counter: int) -> void:
 		map.add_child(peasant, true)
 
 
+func spawn_starting_town_hall(player: Player, counter: int) -> void:
+	const TOWN_HALL_SCENE: PackedScene = preload("res://Features/Objects/Buildings/town_hall_building.tscn")
+	var town_hall := TOWN_HALL_SCENE.instantiate() as TownHallBuilding
+	map.add_child(town_hall, true)
+	town_hall.global_position = map.spawn_points[counter]
+	town_hall.setup(player)
+	town_hall.placed.emit(town_hall.occupied_cells)
+	town_hall.death.connect(placement._on_building_destroyed.bind(town_hall))
+	town_hall.unit_factory.unit_spawned.connect(movement._on_unit_spawned)
+
+
+func add_computer_player(player: Player) -> void:
+	var controller := ComputerPlayerController.new()
+	controller.setup(player, self)
+	add_child(controller)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	var mouse_pos: Vector2 = camera.get_global_mouse_position()
 	

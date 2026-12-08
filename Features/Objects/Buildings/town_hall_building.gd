@@ -1,6 +1,6 @@
 class_name TownHallBuilding extends BaseBuilding
 
-@onready var unit_factory: Node2D = $UnitFactory
+@onready var unit_factory: BaseUnitFactory = $UnitFactory
 
 
 func _ready() -> void:
