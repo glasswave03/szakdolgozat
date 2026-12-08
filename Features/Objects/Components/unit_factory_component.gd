@@ -13,7 +13,6 @@ const QUEUE_LIMIT: int = 5
 var spawn_time: float
 var spawn_offset: Vector2 = Vector2(-10, 70)
 var spawn_queue: Array[BaseUnit] = []
-var time_queue: Array[float] = []
 
 
 func _ready() -> void:

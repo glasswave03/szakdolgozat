@@ -13,6 +13,8 @@ signal detection_toggle_requested(units: Array[BaseUnit])
 @onready var button_ui: Control = $Layout/ButtonUI
 @onready var unit_ui: Control = $Layout/UnitUI
 @onready var unit_grid: GridContainer = $Layout/UnitUI/Grid
+@onready var gold: Label = $Layout/Resources/HBoxContainer/Gold
+@onready var population: Label = $Layout/Resources/HBoxContainer/Population
 @onready var map_controller := Global.game_manager.match_controller.map_controller
 
 var has_unit := false
@@ -24,6 +26,15 @@ var unit_buttons: Array[Button] = []
 func _ready() -> void:
 	button_ui.hide()
 	unit_ui.hide()
+
+
+func _process(_delta: float) -> void:
+	var player_gold: String = str(PlayerManager.local_player.gold)
+	var player_pop: String = str(PlayerManager.local_player.population)
+	var player_max_pop: String = str(PlayerManager.local_player.max_population)
+	
+	gold.text = "Gold: " + player_gold
+	population.text = "Population: " + player_pop + "/" + player_max_pop
 
 
 func _on_spawn_peasant_button_pressed() -> void:

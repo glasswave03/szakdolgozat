@@ -25,6 +25,22 @@ region = Rect2(96, 32, 32, 32)
 atlas = ExtResource("4_h7qe3")
 region = Rect2(128, 32, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7qe3"]
+atlas = ExtResource("4_h7qe3")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bt0cr"]
+atlas = ExtResource("4_h7qe3")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4x6pg"]
+atlas = ExtResource("4_h7qe3")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63wbl"]
+atlas = ExtResource("4_h7qe3")
+region = Rect2(96, 96, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_8b68i"]
 atlas = ExtResource("4_h7qe3")
 region = Rect2(0, 0, 32, 32)
@@ -69,6 +85,23 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7qe3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bt0cr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4x6pg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_63wbl")
+}],
+"loop": 0,
+"name": &"death",
 "speed": 5.0
 }, {
 "frames": [{
@@ -123,8 +156,10 @@ object = ExtResource("3_fi4nc")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=520523100]
 sprite_frames = SubResource("SpriteFrames_q5kjn")
-animation = &"attack"
+animation = &"death"
 autoplay = "idle"
+frame = 3
+frame_progress = 1.0
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=875464779]
 shape = SubResource("RectangleShape2D_38022")

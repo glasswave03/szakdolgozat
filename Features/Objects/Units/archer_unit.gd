@@ -37,7 +37,7 @@ func fire_arrow() -> void:
 	var arrow := ARROW.instantiate()
 	arrow.spawn_pos = global_position
 	arrow.target = target
-	arrow.shooter = self
+	arrow.damage = attack_damage
 	add_sibling(arrow)
 
 

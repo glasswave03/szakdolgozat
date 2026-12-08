@@ -4,7 +4,7 @@ extends Area2D
 
 var spawn_pos: Vector2
 var target: BaseObject
-var shooter: ArcherUnit
+var damage: float
 
 
 func _ready() -> void:
@@ -21,5 +21,5 @@ func _process(delta: float) -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	if area == target:
-		target.take_damage(shooter.attack_damage)
+		target.take_damage(damage)
 		call_deferred("queue_free")
