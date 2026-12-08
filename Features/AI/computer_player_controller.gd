@@ -1,6 +1,7 @@
 class_name ComputerPlayerController extends Node
 
 const BARRACKS_SCENE: PackedScene = preload("res://Features/Objects/Buildings/barracks_building.tscn")
+const HOUSE_SCENE: PackedScene = preload("res://Features/Objects/Buildings/house_building.tscn")
 
 const STRATEGY_INTERVAL: float = 1.0
 const WARRIOR_TARGET: int = 5
@@ -43,6 +44,7 @@ func run_strategy() -> void:
 		barracks = get_owned_barracks()
 
 	if not barracks.is_empty():
+		await ensure_population_capacity(barracks.front())
 		queue_army(barracks.front())
 		if is_army_ready():
 			attack_enemy()
@@ -79,11 +81,68 @@ func build_barracks() -> void:
 	if town_hall == null:
 		return
 
-	var barracks_template := BARRACKS_SCENE.instantiate() as BarracksBuilding
-	if player.gold < barracks_template.gold_cost:
-		barracks_template.free()
+	await build_structure(BARRACKS_SCENE, town_hall)
+
+
+func ensure_population_capacity(barracks: BarracksBuilding) -> void:
+	if not barracks.has_unit_factory():
 		return
-	barracks_template.free()
+
+	var warrior_count := 0
+	var archer_count := 0
+	for object: Node in map_controller.map.get_children():
+		if not object is BaseUnit:
+			continue
+		var unit := object as BaseUnit
+		if unit.owner_player != player:
+			continue
+		if unit is WarriorUnit:
+			warrior_count += 1
+		elif unit is ArcherUnit:
+			archer_count += 1
+
+	var queued_warriors := 0
+	var queued_archers := 0
+	var queued_population := 0
+	for queued_unit: BaseUnit in barracks.unit_factory.spawn_queue:
+		queued_population += queued_unit.population
+		if queued_unit is WarriorUnit:
+			queued_warriors += 1
+		elif queued_unit is ArcherUnit:
+			queued_archers += 1
+
+	var warrior_template := WarriorUnit.create_unit()
+	var archer_template := ArcherUnit.create_unit()
+	var warrior_population := warrior_template.population
+	var archer_population := archer_template.population
+	warrior_template.free()
+	archer_template.free()
+	var remaining_population := (
+		maxi(0, WARRIOR_TARGET - warrior_count - queued_warriors) * warrior_population
+		+ maxi(0, ARCHER_TARGET - archer_count - queued_archers) * archer_population
+	)
+	var town_hall := get_nearest_town_hall(home_position)
+	while (
+		player.population >= player.max_population
+		or player.population + queued_population + remaining_population > player.max_population
+	):
+		if town_hall == null or player.gold < get_building_cost(HOUSE_SCENE):
+			return
+		var house := await build_structure(HOUSE_SCENE, town_hall)
+		if house == null:
+			return
+
+
+func get_building_cost(scene: PackedScene) -> int:
+	var building := scene.instantiate() as BaseBuilding
+	var cost := building.gold_cost
+	building.free()
+	return cost
+
+
+func build_structure(scene: PackedScene, town_hall: TownHallBuilding) -> BaseBuilding:
+	if player.gold < get_building_cost(scene):
+		return null
 
 	var tilemap := map_controller.tilemap
 	var anchor_cell := tilemap.local_to_map(tilemap.to_local(town_hall.global_position))
@@ -95,12 +154,13 @@ func build_barracks() -> void:
 
 				var cell := anchor_cell + Vector2i(x, y)
 				var building := await map_controller.placement.place_building_for_player(
-					BARRACKS_SCENE,
+					scene,
 					player,
 					cell
 				)
 				if building != null:
-					return
+					return building
+	return null
 
 
 func queue_army(barracks: BarracksBuilding) -> void:
