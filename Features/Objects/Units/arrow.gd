@@ -12,6 +12,10 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if not is_instance_valid(target):
+		queue_free()
+		return
+	
 	global_position = global_position.move_toward(target.global_position, speed * delta)
 	global_rotation = global_position.angle_to_point(target.global_position)
 

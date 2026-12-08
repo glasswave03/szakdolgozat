@@ -35,6 +35,9 @@ func setup_match(players: Array[Player], map_id: int) -> bool:
 		players[i].gold = map.settings.starting_gold
 		
 		map_controller.spawn_starting_peasants(players[i], i)
+		
+		if players[i] != PlayerManager.local_player:
+			print(players[i], " is a bot player")
 	
 	Global.game_manager.current_scene = self
 	get_tree().paused = false

@@ -3,6 +3,15 @@ class_name ArcherUnit extends BaseUnit
 const ARROW = preload("uid://k3djstmlrtdl")
 
 @onready var detection: Area2D = $Detection
+@onready var sprite: AnimatedSprite2D = $Sprite
+
+
+func _process(delta: float) -> void:
+	super(delta)
+	if not current_path.is_empty() and current_path[current_path.size()-1] != current_cell:
+		sprite.play("run")
+	elif target == null:
+		sprite.play("idle")
 
 
 func target_check() -> void:
@@ -24,6 +33,7 @@ func target_check() -> void:
 
 
 func fire_arrow() -> void:
+	sprite.play("attack")
 	var arrow := ARROW.instantiate()
 	arrow.spawn_pos = global_position
 	arrow.target = target
