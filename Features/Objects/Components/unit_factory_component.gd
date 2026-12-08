@@ -100,7 +100,7 @@ func _on_spawn_timer_timeout() -> void:
 
 
 func make_unit() -> void:
-	var unit: Area2D = spawn_queue.pop_front()
+	var unit: BaseUnit = spawn_queue.pop_front()
 	var map_controller := Global.game_manager.match_controller.map_controller
 	var building_owner := building.owner_player
 	

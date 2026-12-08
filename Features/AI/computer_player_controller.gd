@@ -12,8 +12,7 @@ var map_controller: MapController
 var home_position: Vector2
 var elapsed: float = 0.0
 var strategy_running: bool = false
-var queued_warriors: int = 0
-var queued_archers: int = 0
+var army_launched: bool = false
 
 
 func setup(_player: Player, _map_controller: MapController) -> void:
@@ -46,8 +45,11 @@ func run_strategy() -> void:
 	if not barracks.is_empty():
 		await ensure_population_capacity(barracks.front())
 		queue_army(barracks.front())
-		if is_army_ready():
-			attack_enemy()
+		if not army_launched and is_army_ready():
+			army_launched = true
+
+	if army_launched:
+		attack_enemy()
 
 	strategy_running = false
 
@@ -94,7 +96,7 @@ func ensure_population_capacity(barracks: BarracksBuilding) -> void:
 		if not object is BaseUnit:
 			continue
 		var unit := object as BaseUnit
-		if unit.owner_player != player:
+		if unit.owner_player != player or unit.health <= 0:
 			continue
 		if unit is WarriorUnit:
 			warrior_count += 1
@@ -167,16 +169,35 @@ func queue_army(barracks: BarracksBuilding) -> void:
 	if not barracks.has_unit_factory():
 		return
 
+	var warrior_count := 0
+	var archer_count := 0
+	for object: Node in map_controller.map.get_children():
+		if not object is BaseUnit:
+			continue
+		var unit := object as BaseUnit
+		if unit.owner_player != player or unit.health <= 0:
+			continue
+		if unit is WarriorUnit:
+			warrior_count += 1
+		elif unit is ArcherUnit:
+			archer_count += 1
+
 	var factory := barracks.unit_factory
-	while queued_warriors < WARRIOR_TARGET and factory.spawn_queue.size() < BaseUnitFactory.QUEUE_LIMIT:
+	for queued_unit: BaseUnit in factory.spawn_queue:
+		if queued_unit is WarriorUnit:
+			warrior_count += 1
+		elif queued_unit is ArcherUnit:
+			archer_count += 1
+
+	while warrior_count < WARRIOR_TARGET and factory.spawn_queue.size() < BaseUnitFactory.QUEUE_LIMIT:
 		if not factory.queue_unit("Warrior"):
 			break
-		queued_warriors += 1
+		warrior_count += 1
 
-	while queued_archers < ARCHER_TARGET and factory.spawn_queue.size() < BaseUnitFactory.QUEUE_LIMIT:
+	while archer_count < ARCHER_TARGET and factory.spawn_queue.size() < BaseUnitFactory.QUEUE_LIMIT:
 		if not factory.queue_unit("Archer"):
 			break
-		queued_archers += 1
+		archer_count += 1
 
 
 func is_army_ready() -> bool:
@@ -186,7 +207,7 @@ func is_army_ready() -> bool:
 		if not object is BaseUnit:
 			continue
 		var unit := object as BaseUnit
-		if unit.owner_player != player:
+		if unit.owner_player != player or unit.health <= 0:
 			continue
 		if unit is WarriorUnit:
 			warriors += 1
@@ -197,11 +218,13 @@ func is_army_ready() -> bool:
 
 
 func attack_enemy() -> void:
-	var target := get_nearest_enemy_unit()
+	var target: BaseObject = get_nearest_enemy_unit(true)
+	if target == null:
+		target = get_enemy_base(true)
+	if target == null:
+		target = get_nearest_enemy_unit()
 	if target == null:
 		target = get_enemy_base()
-	if target == null:
-		return
 
 	for object: Node in map_controller.map.get_children():
 		if not object is BaseUnit:
@@ -236,6 +259,8 @@ func get_nearest_town_hall(position: Vector2) -> TownHallBuilding:
 			closest = town_hall
 			closest_distance = distance
 	return closest
+
+
 func get_nearest_gold_mine(position: Vector2) -> GoldMine:
 	var closest: GoldMine
 	var closest_distance: float = INF
@@ -252,7 +277,7 @@ func get_nearest_gold_mine(position: Vector2) -> GoldMine:
 	return closest
 
 
-func get_nearest_enemy_unit() -> BaseUnit:
+func get_nearest_enemy_unit(ai_only: bool = false) -> BaseUnit:
 	var closest: BaseUnit
 	var closest_distance: float = INF
 	for object: Node in map_controller.map.get_children():
@@ -261,6 +286,10 @@ func get_nearest_enemy_unit() -> BaseUnit:
 		var unit := object as BaseUnit
 		if unit.owner_player == null or unit.owner_player == player:
 			continue
+		if unit.health <= 0:
+			continue
+		if ai_only and not unit.owner_player.is_ai:
+			continue
 		var distance := home_position.distance_squared_to(unit.global_position)
 		if distance < closest_distance:
 			closest = unit
@@ -268,7 +297,7 @@ func get_nearest_enemy_unit() -> BaseUnit:
 	return closest
 
 
-func get_enemy_base() -> BaseBuilding:
+func get_enemy_base(ai_only: bool = false) -> BaseBuilding:
 	var closest: BaseBuilding
 	var closest_distance: float = INF
 	for object: Node in map_controller.map.get_children():
@@ -277,12 +306,15 @@ func get_enemy_base() -> BaseBuilding:
 		var building := object as BaseBuilding
 		if building.owner_player == null or building.owner_player == player:
 			continue
-
-		if building is TownHallBuilding:
-			return building
+		if building.health <= 0:
+			continue
+		if ai_only and not building.owner_player.is_ai:
+			continue
 
 		var distance := home_position.distance_squared_to(building.global_position)
 		if distance < closest_distance:
 			closest = building
 			closest_distance = distance
+			if building is TownHallBuilding:
+				return building
 	return closest
