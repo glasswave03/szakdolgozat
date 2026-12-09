@@ -13,6 +13,8 @@ var home_position: Vector2
 var elapsed: float = 0.0
 var strategy_running: bool = false
 var army_launched: bool = false
+var ready_units: Array[BaseUnit] = []
+var deployed_units: Array[BaseUnit] = []
 
 
 func setup(_player: Player, _map_controller: MapController) -> void:
@@ -43,10 +45,14 @@ func run_strategy() -> void:
 		barracks = get_owned_barracks()
 
 	if not barracks.is_empty():
-		await ensure_population_capacity(barracks.front())
-		queue_army(barracks.front())
-		if not army_launched and is_army_ready():
-			army_launched = true
+		var barracks_building := barracks.front()
+		if not barracks_building.unit_factory.unit_spawned.is_connected(_on_unit_spawned):
+			barracks_building.unit_factory.unit_spawned.connect(_on_unit_spawned)
+		await ensure_population_capacity(barracks_building)
+		queue_army(barracks_building)
+		if dispatch_wave():
+			await ensure_population_capacity(barracks_building)
+			queue_army(barracks_building)
 
 	if army_launched:
 		attack_enemy()
@@ -90,19 +96,9 @@ func ensure_population_capacity(barracks: BarracksBuilding) -> void:
 	if not barracks.has_unit_factory():
 		return
 
-	var warrior_count := 0
-	var archer_count := 0
-	for object: Node in map_controller.map.get_children():
-		if not object is BaseUnit:
-			continue
-		var unit := object as BaseUnit
-		if unit.owner_player != player or unit.health <= 0:
-			continue
-		if unit is WarriorUnit:
-			warrior_count += 1
-		elif unit is ArcherUnit:
-			archer_count += 1
-
+	prune_unit_groups()
+	var ready_warriors := count_units_of_type(ready_units, true)
+	var ready_archers := count_units_of_type(ready_units, false)
 	var queued_warriors := 0
 	var queued_archers := 0
 	var queued_population := 0
@@ -120,13 +116,12 @@ func ensure_population_capacity(barracks: BarracksBuilding) -> void:
 	warrior_template.free()
 	archer_template.free()
 	var remaining_population := (
-		maxi(0, WARRIOR_TARGET - warrior_count - queued_warriors) * warrior_population
-		+ maxi(0, ARCHER_TARGET - archer_count - queued_archers) * archer_population
+		maxi(0, WARRIOR_TARGET - ready_warriors - queued_warriors) * warrior_population
+		+ maxi(0, ARCHER_TARGET - ready_archers - queued_archers) * archer_population
 	)
 	var town_hall := get_nearest_town_hall(home_position)
 	while (
-		player.population >= player.max_population
-		or player.population + queued_population + remaining_population > player.max_population
+		player.population + queued_population + remaining_population > player.max_population
 	):
 		if town_hall == null or player.gold < get_building_cost(HOUSE_SCENE):
 			return
@@ -169,19 +164,9 @@ func queue_army(barracks: BarracksBuilding) -> void:
 	if not barracks.has_unit_factory():
 		return
 
-	var warrior_count := 0
-	var archer_count := 0
-	for object: Node in map_controller.map.get_children():
-		if not object is BaseUnit:
-			continue
-		var unit := object as BaseUnit
-		if unit.owner_player != player or unit.health <= 0:
-			continue
-		if unit is WarriorUnit:
-			warrior_count += 1
-		elif unit is ArcherUnit:
-			archer_count += 1
-
+	prune_unit_groups()
+	var warrior_count := count_units_of_type(ready_units, true)
+	var archer_count := count_units_of_type(ready_units, false)
 	var factory := barracks.unit_factory
 	for queued_unit: BaseUnit in factory.spawn_queue:
 		if queued_unit is WarriorUnit:
@@ -200,24 +185,55 @@ func queue_army(barracks: BarracksBuilding) -> void:
 		archer_count += 1
 
 
-func is_army_ready() -> bool:
-	var warriors := 0
-	var archers := 0
-	for object: Node in map_controller.map.get_children():
-		if not object is BaseUnit:
-			continue
-		var unit := object as BaseUnit
-		if unit.owner_player != player or unit.health <= 0:
-			continue
-		if unit is WarriorUnit:
-			warriors += 1
-		elif unit is ArcherUnit:
-			archers += 1
+func is_wave_ready() -> bool:
+	return (
+		count_units_of_type(ready_units, true) >= WARRIOR_TARGET
+		and count_units_of_type(ready_units, false) >= ARCHER_TARGET
+	)
 
-	return warriors >= WARRIOR_TARGET and archers >= ARCHER_TARGET
+
+func dispatch_wave() -> bool:
+	if not is_wave_ready():
+		return false
+
+	prune_unit_groups()
+	for unit: BaseUnit in ready_units:
+		deployed_units.append(unit)
+	ready_units.clear()
+	if not deployed_units.is_empty():
+		army_launched = true
+	return true
+
+
+func _on_unit_spawned(unit: BaseUnit, _rally_pos: Vector2) -> void:
+	if unit.owner_player == player and not ready_units.has(unit):
+		ready_units.append(unit)
+
+
+func prune_unit_groups() -> void:
+	for index in range(ready_units.size() - 1, -1, -1):
+		var unit := ready_units[index]
+		if not is_instance_valid(unit) or unit.health <= 0 or unit.owner_player != player:
+			ready_units.remove_at(index)
+	for index in range(deployed_units.size() - 1, -1, -1):
+		var unit := deployed_units[index]
+		if not is_instance_valid(unit) or unit.health <= 0 or unit.owner_player != player:
+			deployed_units.remove_at(index)
+
+
+func count_units_of_type(units_to_count: Array[BaseUnit], count_warriors: bool) -> int:
+	var count := 0
+	for unit: BaseUnit in units_to_count:
+		if is_instance_valid(unit) and (
+			(count_warriors and unit is WarriorUnit)
+			or (not count_warriors and unit is ArcherUnit)
+		):
+			count += 1
+	return count
 
 
 func attack_enemy() -> void:
+	prune_unit_groups()
 	var target: BaseObject = get_nearest_enemy_unit(true)
 	if target == null:
 		target = get_enemy_base(true)
@@ -226,12 +242,8 @@ func attack_enemy() -> void:
 	if target == null:
 		target = get_enemy_base()
 
-	for object: Node in map_controller.map.get_children():
-		if not object is BaseUnit:
-			continue
-		var unit := object as BaseUnit
-		if unit.owner_player == player and (unit is WarriorUnit or unit is ArcherUnit):
-			unit.target = target
+	for unit: BaseUnit in deployed_units:
+		unit.target = target
 
 
 func get_owned_barracks() -> Array[BarracksBuilding]:
