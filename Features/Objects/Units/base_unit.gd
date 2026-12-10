@@ -104,31 +104,43 @@ func _on_damaged() -> void:
 
 
 func _on_death() -> void:
+	call_deferred("queue_free")
+	deselect()
 	#TODO: instead of queue_free, state should be set to dead,
 	# play death animation, after anim it disappears and then queue_free
-	decrement_player_stat()
-	if owner_player.units < 0 or owner_player.buildings < 0:
+	if owner_player.units < 0:
 		printerr("something went wrong")
 	if owner_player.units == 0 and owner_player.buildings == 0:
 		owner_player.lose()
-	deselect()
-	call_deferred("queue_free")
 	print("Unit died")
+	decrement_player_stat()
 
 
 func increment_player_stat() -> void:
+	var mutex := Mutex.new()
+	var player_units := owner_player.units
+	
 	if owner_player != null:
-		owner_player.units += 1
+		mutex.lock()
+		player_units += 1
+		owner_player.units = player_units
 		owner_player.population += population
+		mutex.unlock()
 		print(owner_player.get_stats_string())
 	else:
 		printerr(object.name, " has no owner!")
 
 
 func decrement_player_stat() -> void:
+	var mutex := Mutex.new()
+	var player_units := owner_player.units
+	
 	if owner_player != null:
-		owner_player.units -= 1
+		mutex.lock()
+		player_units -= 1
+		owner_player.units = player_units
 		owner_player.population -= population
+		mutex.unlock()
 		print(owner_player.get_stats_string())
 	else:
 		printerr(object.name, " has no owner!")

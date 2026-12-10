@@ -44,7 +44,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				place_building(mouse_pos)
 	
 	if event is InputEventKey:
-		if event.pressed and event.is_action_pressed("ui_cancel"):
+		if event.pressed and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("mouse_right")):
 			if placing_building:
 				exit_preview()
 		#TODO: move these into UI buttons on peasant selected

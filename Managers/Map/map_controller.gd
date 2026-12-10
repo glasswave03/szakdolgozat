@@ -92,7 +92,7 @@ func make_ui() -> void:
 	canvas = CanvasLayer.new()
 	canvas.name = "UserInterface"
 	add_child(canvas)
-	ui = preload("res://Features/UI/selection_ui.tscn").instantiate()
+	ui = preload("res://Features/UI/overlay_ui.tscn").instantiate()
 	ui.name = "SelectionUI"
 	canvas.add_child(ui)
 	

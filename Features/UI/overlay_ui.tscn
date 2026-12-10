@@ -1,12 +1,12 @@
-[gd_scene format=3 uid="uid://d1ru5xdxgkem2"]
+[gd_scene format=3 uid="uid://bh6g176syxcsk"]
 
-[ext_resource type="Script" uid="uid://gl2cfwiwi4qr" path="res://Features/UI/selection_ui.gd" id="1_ekg4c"]
-[ext_resource type="PackedScene" uid="uid://bhdb1r3xrrgs2" path="res://Features/UI/town_hall_buttons.tscn" id="2_v0kfg"]
-[ext_resource type="PackedScene" uid="uid://cckdkl5kf0yca" path="res://Features/UI/barracks_buttons.tscn" id="3_mmmvm"]
-[ext_resource type="PackedScene" uid="uid://bmaecdu6t315d" path="res://Features/UI/warrior_buttons.tscn" id="3_p10lk"]
-[ext_resource type="PackedScene" uid="uid://bjblhh6bitsmm" path="res://Features/UI/house_buttons.tscn" id="5_38022"]
+[ext_resource type="Script" uid="uid://gl2cfwiwi4qr" path="res://Features/UI/overlay_ui.gd" id="1_tl207"]
+[ext_resource type="PackedScene" uid="uid://bmaecdu6t315d" path="res://Features/UI/warrior_buttons.tscn" id="2_opt0w"]
+[ext_resource type="PackedScene" uid="uid://cckdkl5kf0yca" path="res://Features/UI/barracks_buttons.tscn" id="3_14vbv"]
+[ext_resource type="PackedScene" uid="uid://bjblhh6bitsmm" path="res://Features/UI/house_buttons.tscn" id="4_drb6n"]
+[ext_resource type="PackedScene" uid="uid://bhdb1r3xrrgs2" path="res://Features/UI/town_hall_buttons.tscn" id="5_3mp70"]
 
-[node name="SelectionUI" type="Control" unique_id=1841617272]
+[node name="OverlayUI" type="Control" unique_id=1841617272]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -15,7 +15,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("1_ekg4c")
+script = ExtResource("1_tl207")
 
 [node name="Layout" type="Control" parent="." unique_id=944582245]
 layout_mode = 1
@@ -60,7 +60,7 @@ anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="WarriorButtons" parent="Layout/ButtonUI" unique_id=1767727384 instance=ExtResource("3_p10lk")]
+[node name="WarriorButtons" parent="Layout/ButtonUI" unique_id=1767727384 instance=ExtResource("2_opt0w")]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -71,7 +71,7 @@ grow_horizontal = 0
 grow_vertical = 0
 columns = 1
 
-[node name="BarracksButtons" parent="Layout/ButtonUI" unique_id=736130530 instance=ExtResource("3_mmmvm")]
+[node name="BarracksButtons" parent="Layout/ButtonUI" unique_id=736130530 instance=ExtResource("3_14vbv")]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -85,7 +85,7 @@ offset_bottom = 0.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="HouseButtons" parent="Layout/ButtonUI" unique_id=1208731671 instance=ExtResource("5_38022")]
+[node name="HouseButtons" parent="Layout/ButtonUI" unique_id=1208731671 instance=ExtResource("4_drb6n")]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -97,7 +97,7 @@ offset_top = -31.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="TownHallButtons" parent="Layout/ButtonUI" unique_id=326012820 instance=ExtResource("2_v0kfg")]
+[node name="TownHallButtons" parent="Layout/ButtonUI" unique_id=326012820 instance=ExtResource("5_3mp70")]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -133,6 +133,31 @@ offset_right = 441.0
 grow_horizontal = 0
 grow_vertical = 0
 columns = 5
+
+[node name="Resources" type="Control" parent="Layout" unique_id=48981372]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Layout/Resources" unique_id=1547585628]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -88.0
+offset_right = 88.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_constants/separation = 50
+
+[node name="Gold" type="Label" parent="Layout/Resources/HBoxContainer" unique_id=1850528370]
+layout_mode = 2
+text = "Gold: 0"
+
+[node name="Population" type="Label" parent="Layout/Resources/HBoxContainer" unique_id=941120599]
+layout_mode = 2
+text = "Population: 0/0"
 
 [connection signal="pressed" from="Layout/ButtonUI/WarriorButtons/ToggleButton" to="." method="_on_toggle_button_pressed"]
 [connection signal="pressed" from="Layout/ButtonUI/BarracksButtons/SpawnWarriorButton" to="." method="_on_spawn_warrior_button_pressed"]
