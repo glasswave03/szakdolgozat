@@ -45,7 +45,7 @@ func run_strategy() -> void:
 		barracks = get_owned_barracks()
 
 	if not barracks.is_empty():
-		var barracks_building := barracks.front()
+		var barracks_building: BarracksBuilding = barracks.front()
 		if not barracks_building.unit_factory.unit_spawned.is_connected(_on_unit_spawned):
 			barracks_building.unit_factory.unit_spawned.connect(_on_unit_spawned)
 		await ensure_population_capacity(barracks_building)
@@ -97,8 +97,8 @@ func ensure_population_capacity(barracks: BarracksBuilding) -> void:
 		return
 
 	prune_unit_groups()
-	var ready_warriors := count_units_of_type(ready_units, true)
-	var ready_archers := count_units_of_type(ready_units, false)
+	var ready_warriors := count_units_of_type(ready_units).x
+	var ready_archers := count_units_of_type(ready_units).y
 	var queued_warriors := 0
 	var queued_archers := 0
 	var queued_population := 0
@@ -166,8 +166,8 @@ func queue_army(barracks: BarracksBuilding) -> void:
 		return
 
 	prune_unit_groups()
-	var warrior_count := count_units_of_type(ready_units, true)
-	var archer_count := count_units_of_type(ready_units, false)
+	var warrior_count := count_units_of_type(ready_units).x
+	var archer_count := count_units_of_type(ready_units).y
 	var factory := barracks.unit_factory
 	for queued_unit: BaseUnit in factory.spawn_queue:
 		if queued_unit is WarriorUnit:
@@ -187,10 +187,8 @@ func queue_army(barracks: BarracksBuilding) -> void:
 
 
 func is_wave_ready() -> bool:
-	return (
-		count_units_of_type(ready_units, true) >= WARRIOR_TARGET
-		and count_units_of_type(ready_units, false) >= ARCHER_TARGET
-	)
+	return count_units_of_type(ready_units).x >= WARRIOR_TARGET \
+		and count_units_of_type(ready_units).y >= ARCHER_TARGET
 
 
 func dispatch_wave() -> bool:
@@ -214,27 +212,29 @@ func _on_unit_spawned(unit: BaseUnit, _rally_pos: Vector2) -> void:
 func prune_unit_groups() -> void:
 	var i: int = 0
 	while i < ready_units.size() - 1:
-		var unit := ready_units[index]
+		var unit := ready_units[i]
 		if not is_instance_valid(unit):
-			ready_units.remove_at(index)
+			ready_units.remove_at(i)
 		i += 1
+	
 	i = 0
 	while i < deployed_units.size() - 1:
-		var unit := deployed_units[index]
+		var unit := deployed_units[i]
 		if not is_instance_valid(unit):
-			deployed_units.remove_at(index)
+			deployed_units.remove_at(i)
 		i += 1
 
 
-func count_units_of_type(units_to_count: Array[BaseUnit], count_warriors: bool) -> int:
-	var count := 0
+func count_units_of_type(units_to_count: Array[BaseUnit]) -> Vector2i:
+	var warrior_count := 0
+	var archer_count := 0
 	for unit: BaseUnit in units_to_count:
-		if is_instance_valid(unit) and (
-			(count_warriors and unit is WarriorUnit)
-			or (not count_warriors and unit is ArcherUnit)
-		):
-			count += 1
-	return count
+		if is_instance_valid(unit):
+			if unit is WarriorUnit:
+				warrior_count += 1
+			elif unit is ArcherUnit:
+				archer_count += 1
+	return Vector2(warrior_count, archer_count)
 
 
 func attack_enemy() -> void:
@@ -248,7 +248,8 @@ func attack_enemy() -> void:
 		target = get_enemy_base()
 
 	for unit: BaseUnit in deployed_units:
-		unit.target = target
+		if is_instance_valid(target) and is_instance_valid(unit):
+			unit.target = target
 
 
 func get_owned_barracks() -> Array[BarracksBuilding]:
