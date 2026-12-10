@@ -43,8 +43,10 @@ func run_strategy() -> void:
 		barracks = get_owned_barracks()
 
 	if not barracks.is_empty():
-		await ensure_population_capacity(barracks.front())
-		queue_army(barracks.front())
+		var first_barracks: BarracksBuilding = barracks.front()
+		
+		await ensure_population_capacity(first_barracks)
+		queue_army(first_barracks)
 		if not army_launched and is_army_ready():
 			army_launched = true
 
@@ -89,9 +91,10 @@ func build_barracks() -> void:
 func ensure_population_capacity(barracks: BarracksBuilding) -> void:
 	if not barracks.has_unit_factory():
 		return
-
+	
 	var warrior_count := 0
 	var archer_count := 0
+	
 	for object: Node in map_controller.map.get_children():
 		if not object is BaseUnit:
 			continue
@@ -106,6 +109,7 @@ func ensure_population_capacity(barracks: BarracksBuilding) -> void:
 	var queued_warriors := 0
 	var queued_archers := 0
 	var queued_population := 0
+	
 	for queued_unit: BaseUnit in barracks.unit_factory.spawn_queue:
 		queued_population += queued_unit.population
 		if queued_unit is WarriorUnit:
@@ -145,7 +149,7 @@ func get_building_cost(scene: PackedScene) -> int:
 func build_structure(scene: PackedScene, town_hall: TownHallBuilding) -> BaseBuilding:
 	if player.gold < get_building_cost(scene):
 		return null
-
+	
 	var tilemap := map_controller.tilemap
 	var anchor_cell := tilemap.local_to_map(tilemap.to_local(town_hall.global_position))
 	for radius in range(2, 7):
@@ -153,7 +157,7 @@ func build_structure(scene: PackedScene, town_hall: TownHallBuilding) -> BaseBui
 			for x in range(-radius, radius + 1):
 				if maxi(absi(x), absi(y)) != radius:
 					continue
-
+				
 				var cell := anchor_cell + Vector2i(x, y)
 				var building := await map_controller.placement.place_building_for_player(
 					scene,
@@ -166,16 +170,14 @@ func build_structure(scene: PackedScene, town_hall: TownHallBuilding) -> BaseBui
 
 
 func queue_army(barracks: BarracksBuilding) -> void:
-	if not barracks.has_unit_factory():
-		return
-
 	var warrior_count := 0
 	var archer_count := 0
+	
 	for object: Node in map_controller.map.get_children():
 		if not object is BaseUnit:
 			continue
 		var unit := object as BaseUnit
-		if unit.owner_player != player or unit.health <= 0:
+		if unit.owner_player != player:
 			continue
 		if unit is WarriorUnit:
 			warrior_count += 1

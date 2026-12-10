@@ -10,7 +10,7 @@ var buildings: int = 0
 var units: int = 0
 var gold: int = 0
 var population: int = 0
-var max_population: int = 50
+var max_population: int = 10
 
 
 func get_stats_string() -> String:

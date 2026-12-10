@@ -123,7 +123,7 @@ func spawn_starting_peasants(player: Player, counter: int) -> void:
 
 func spawn_starting_town_hall(player: Player, counter: int) -> void:
 	const TOWN_HALL_SCENE: PackedScene = preload("res://Features/Objects/Buildings/town_hall_building.tscn")
-	var town_hall := TOWN_HALL_SCENE.instantiate() as TownHallBuilding
+	var town_hall: TownHallBuilding = TOWN_HALL_SCENE.instantiate()
 	map.add_child(town_hall, true)
 	town_hall.global_position = map.spawn_points[counter]
 	town_hall.setup(player)
