@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bh6g176syxcsk"]
+[gd_scene format=3 uid="uid://d1ru5xdxgkem2"]
 
 [ext_resource type="Script" uid="uid://gl2cfwiwi4qr" path="res://Features/UI/overlay_ui.gd" id="1_tl207"]
 [ext_resource type="PackedScene" uid="uid://bmaecdu6t315d" path="res://Features/UI/warrior_buttons.tscn" id="2_opt0w"]
