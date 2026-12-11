@@ -34,6 +34,7 @@ func setup_match(players: Array[Player], map_id: int) -> bool:
 		players[i].team = i+1 as PlayerManager.Teams
 		players[i].gold = map.settings.starting_gold
 		
+		map_controller.spawn_starting_town_hall(players[i], i)
 		map_controller.spawn_starting_peasants(players[i], i)
 		
 		if players[i] != PlayerManager.local_player:

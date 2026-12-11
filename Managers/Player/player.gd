@@ -5,6 +5,7 @@ signal lost(player: Player)
 
 var display_name: String
 var team: PlayerManager.Teams
+var is_ai: bool = false
 var buildings: int = 0
 var units: int = 0
 var gold: int = 0

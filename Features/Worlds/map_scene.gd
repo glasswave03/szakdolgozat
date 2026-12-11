@@ -9,7 +9,8 @@ class_name MapScene extends Node2D
 @export var settings: Resource
 @export var tilemap: TileMapLayer
 @export var camera: Camera2D
-@export var spawn_points: Array[Vector2]
+
+var spawn_points: Array[Vector2]
 
 @onready var spawns: Node2D = $Spawns
 @onready var mines: Node2D = $Mines

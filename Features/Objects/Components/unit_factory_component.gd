@@ -31,27 +31,47 @@ func _process(_delta: float) -> void:
 		rally_point.hide()
 
 
-func queue_unit(type: String) -> void:
+func queue_unit(type: String) -> bool:
 	if spawn_queue.size() >= QUEUE_LIMIT:
 		printerr("reached max amount of units in queue!")
-		return
-	
+		return false
+
 	var unit: BaseUnit = get_unit_type(type)
-	
-	var queued_pop: int = unit.population * spawn_queue.size() + unit.population
-	var has_pop: bool = PlayerManager.local_player.population + queued_pop <= PlayerManager.local_player.max_population
-	
-	if not PlayerManager.local_player.can_afford(unit) or not has_pop:
+	if unit == null:
+		printerr("Unknown unit type: ", type)
+		return false
+
+	var player := building.owner_player
+	if player == null:
+		unit.free()
+		printerr("Cannot queue a unit for an unowned building")
+		return false
+
+	var queued_population: int = unit.population
+	for queued_unit: BaseUnit in spawn_queue:
+		queued_population += queued_unit.population
+
+	var has_pop: bool = player.population + queued_population <= player.max_population
+	if not has_pop:
 		unit.queue_free()
-		return
-	else:
-		PlayerManager.local_player.pay_for(unit)
-	
+		return false
+
+	if player.gold < unit.gold_cost:
+		unit.queue_free()
+		return false
+
+	if not player.can_afford(unit):
+		unit.queue_free()
+		return false
+
+	player.pay_for(unit)
+
 	spawn_queue.push_back(unit)
 	print("queued ", type)
-	
+
 	if timer.is_stopped():
 		start_timer()
+	return true
 
 
 func get_unit_type(type: String) -> BaseUnit:
@@ -79,7 +99,7 @@ func _on_spawn_timer_timeout() -> void:
 
 
 func make_unit() -> void:
-	var unit: Area2D = spawn_queue.pop_front()
+	var unit: BaseUnit = spawn_queue.pop_front()
 	var map_controller := Global.game_manager.match_controller.map_controller
 	var building_owner := building.owner_player
 	

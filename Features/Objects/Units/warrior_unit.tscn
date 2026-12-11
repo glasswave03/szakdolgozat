@@ -19,15 +19,14 @@ bg_color = Color(1, 0, 0, 1)
 bg_color = Color(0, 1, 0, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8c242"]
-radius = 128.0
+radius = 256.0
 
 [node name="WarriorUnit" type="Area2D" unique_id=1991387416]
 script = ExtResource("1_wkpx5")
 combat_resource = ExtResource("3_ari8m")
-move_speed = 250.0
+move_speed = 150.0
 population = 2
 spawn_time = 5.0
-gold_cost = 50
 object = ExtResource("3_oir68")
 metadata/_custom_type_script = "uid://bn2vaamhphpjd"
 

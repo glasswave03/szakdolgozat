@@ -42,22 +42,21 @@ func take_damage(amount: float) -> void:
 
 func destroy() -> void:
 	#TODO: disable interaction and await animations
-	decrement_player_stat()
 	death.emit()
 
 
 func _on_death() -> void:
+	deselect()
+	call_deferred("queue_free")
 	#TODO: set cells under building to be walkable again
 	# ! this is currently being done by building_placement.gd
 	# ? decide if placement should be done explicitly in the building or by the placement script
-	decrement_player_stat()
-	if owner_player.units < 0 or owner_player.buildings < 0:
+	if owner_player.buildings < 0:
 		printerr("something went wrong")
 	if owner_player.units == 0 and owner_player.buildings == 0:
 		owner_player.lose()
 	
-	deselect()
-	call_deferred("queue_free")
+	decrement_player_stat()
 	print(object.name, " destroyed")
 
 
@@ -72,16 +71,28 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 
 
 func increment_player_stat() -> void:
+	var mutex := Mutex.new()
+	var player_buildings := owner_player.buildings
+	
 	if owner_player != null:
-		owner_player.buildings += 1
+		mutex.lock()
+		player_buildings += 1
+		owner_player.buildings = player_buildings
+		mutex.unlock()
 		print(owner_player.get_stats_string())
 	else:
 		printerr(object.name, " has no owner!")
 
 
 func decrement_player_stat() -> void:
+	var mutex := Mutex.new()
+	var player_buildings := owner_player.buildings
+	
 	if owner_player != null:
-		owner_player.buildings -= 1
+		mutex.lock()
+		player_buildings -= 1
+		owner_player.buildings = player_buildings
+		mutex.unlock()
 		print(owner_player.get_stats_string())
 	else:
 		printerr(object.name, " has no owner!")

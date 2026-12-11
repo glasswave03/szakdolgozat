@@ -57,15 +57,23 @@ limit_bottom = 1056
 [node name="Mines" type="Node2D" parent="." unique_id=120681820]
 
 [node name="GoldMine" parent="Mines" unique_id=172779373 instance=ExtResource("4_xn6e5")]
-position = Vector2(-342, -136)
+position = Vector2(-448, -448)
 
 [node name="GoldMine2" parent="Mines" unique_id=1570051074 instance=ExtResource("4_xn6e5")]
-position = Vector2(353, 156)
+position = Vector2(-448, -320)
+
+[node name="GoldMine3" parent="Mines" unique_id=667624355 instance=ExtResource("4_xn6e5")]
+position = Vector2(480, 352)
+
+[node name="GoldMine4" parent="Mines" unique_id=292486180 instance=ExtResource("4_xn6e5")]
+position = Vector2(480, 480)
 
 [node name="Spawns" type="Node2D" parent="." unique_id=1561819417]
 
 [node name="SpawnPoint1" type="Marker2D" parent="Spawns" unique_id=1306163282]
-position = Vector2(-66, -10)
+position = Vector2(-144, -400)
+gizmo_extents = 16.0
 
 [node name="SpawnPoint2" type="Marker2D" parent="Spawns" unique_id=1113444398]
-position = Vector2(72, -25)
+position = Vector2(176, 432)
+gizmo_extents = 16.0

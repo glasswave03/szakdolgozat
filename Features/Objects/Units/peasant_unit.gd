@@ -5,7 +5,7 @@ signal deposit(gold: int, to: Player)
 var assigned_goldmine: GoldMine
 var closest_town_hall: TownHallBuilding
 var current_gold: int = 0
-@export var max_gold: int = 3
+@export var max_gold: int = 12
 
 
 func _ready() -> void:
@@ -48,7 +48,7 @@ func target_check() -> void:
 
 func collect_gold() -> void:
 	var value: int = 0
-	var gold_per_hit: int = int(attack_damage)
+	var gold_per_hit: int = int(attack_damage) * 3
 	
 	assigned_goldmine = target
 	

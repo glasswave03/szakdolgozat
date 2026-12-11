@@ -71,7 +71,6 @@ auto_width = true
 auto_height = true
 item_count = 1
 item_0/text = "You"
-item_0/selectable = false
 
 [node name="BackButton" type="Button" parent="VBoxContainer" unique_id=940598426]
 layout_mode = 2

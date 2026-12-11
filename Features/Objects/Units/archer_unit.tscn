@@ -143,15 +143,14 @@ bg_color = Color(1, 0, 0, 1)
 bg_color = Color(0, 1, 0, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_q5kjn"]
-radius = 128.0
+radius = 256.0
 
 [node name="ArcherUnit" type="Area2D" unique_id=905571777]
 script = ExtResource("1_vyyes")
 combat_resource = ExtResource("2_54x1v")
-move_speed = 200.0
+move_speed = 180.0
 population = 2
 spawn_time = 3.0
-gold_cost = 60
 object = ExtResource("3_fi4nc")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=520523100]
