@@ -104,8 +104,9 @@ func _on_damaged() -> void:
 
 
 func _on_death() -> void:
-	call_deferred("queue_free")
+	decrement_player_stat()
 	deselect()
+	call_deferred("queue_free")
 	#TODO: instead of queue_free, state should be set to dead,
 	# play death animation, after anim it disappears and then queue_free
 	if owner_player.units < 0:
@@ -113,34 +114,23 @@ func _on_death() -> void:
 	if owner_player.units == 0 and owner_player.buildings == 0:
 		owner_player.lose()
 	print("Unit died")
-	decrement_player_stat()
 
 
 func increment_player_stat() -> void:
-	var mutex := Mutex.new()
-	var player_units := owner_player.units
-	
-	if owner_player != null:
-		mutex.lock()
-		player_units += 1
-		owner_player.units = player_units
+	if owner_player != null and not is_counted:
+		owner_player.units += 1
 		owner_player.population += population
-		mutex.unlock()
 		print(owner_player.get_stats_string())
+		is_counted = true
 	else:
-		printerr(object.name, " has no owner!")
+		printerr(object.name, " has no owner or has already been counted")
 
 
 func decrement_player_stat() -> void:
-	var mutex := Mutex.new()
-	var player_units := owner_player.units
-	
-	if owner_player != null:
-		mutex.lock()
-		player_units -= 1
-		owner_player.units = player_units
+	if owner_player != null and is_counted:
+		owner_player.units -= 1
 		owner_player.population -= population
-		mutex.unlock()
 		print(owner_player.get_stats_string())
+		is_counted = false
 	else:
-		printerr(object.name, " has no owner!")
+		printerr(object.name, " has no owner or has already been counted")

@@ -46,6 +46,7 @@ func destroy() -> void:
 
 
 func _on_death() -> void:
+	decrement_player_stat()
 	deselect()
 	call_deferred("queue_free")
 	#TODO: set cells under building to be walkable again
@@ -56,7 +57,6 @@ func _on_death() -> void:
 	if owner_player.units == 0 and owner_player.buildings == 0:
 		owner_player.lose()
 	
-	decrement_player_stat()
 	print(object.name, " destroyed")
 
 
@@ -71,31 +71,21 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 
 
 func increment_player_stat() -> void:
-	var mutex := Mutex.new()
-	var player_buildings := owner_player.buildings
-	
-	if owner_player != null:
-		mutex.lock()
-		player_buildings += 1
-		owner_player.buildings = player_buildings
-		mutex.unlock()
+	if owner_player != null and not is_counted:
+		owner_player.buildings += 1
 		print(owner_player.get_stats_string())
+		is_counted = true
 	else:
-		printerr(object.name, " has no owner!")
+		printerr(object.name, " has no owner or has already been counted")
 
 
 func decrement_player_stat() -> void:
-	var mutex := Mutex.new()
-	var player_buildings := owner_player.buildings
-	
-	if owner_player != null:
-		mutex.lock()
-		player_buildings -= 1
-		owner_player.buildings = player_buildings
-		mutex.unlock()
+	if owner_player != null and is_counted:
+		owner_player.buildings -= 1
 		print(owner_player.get_stats_string())
+		is_counted = false
 	else:
-		printerr(object.name, " has no owner!")
+		printerr(object.name, " has no owner or has already been counted")
 
 @abstract func has_unit_factory() -> bool
 

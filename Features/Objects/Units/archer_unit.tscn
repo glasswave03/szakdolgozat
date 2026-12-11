@@ -151,6 +151,7 @@ combat_resource = ExtResource("2_54x1v")
 move_speed = 180.0
 population = 2
 spawn_time = 3.0
+gold_cost = 60
 object = ExtResource("3_fi4nc")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=520523100]

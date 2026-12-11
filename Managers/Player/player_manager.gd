@@ -50,8 +50,12 @@ func _on_player_lost(player: Player) -> void:
 	if players.size() == 1:
 		one_player_remaining.emit()
 		print(players.front().display_name, " won, only they remain!")
+		return
 	else:
 		print(player.display_name, " lost, ", players.size(), " players remaining")
+	if player == local_player:
+		one_player_remaining.emit()
+		print("You lost! Returning to main menu")
 
 
 func print_player_stats(player: Player) -> void:

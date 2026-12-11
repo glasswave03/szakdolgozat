@@ -93,7 +93,7 @@ func make_ui() -> void:
 	canvas.name = "UserInterface"
 	add_child(canvas)
 	ui = preload("res://Features/UI/overlay_ui.tscn").instantiate()
-	ui.name = "SelectionUI"
+	ui.name = "OverlayUI"
 	canvas.add_child(ui)
 	
 	var ui_selection_changed: Callable = ui._on_selection_changed
@@ -144,7 +144,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			for object: BaseObject in selection.selected_objects:
-				if is_instance_valid(object): 
+				if is_instance_valid(object):
 					if object is BaseUnit:
 						object.target = null
 					

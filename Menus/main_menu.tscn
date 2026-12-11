@@ -39,6 +39,7 @@ alignment = 1
 [node name="Label" type="Label" parent="VBox" unique_id=568849002]
 layout_mode = 2
 text = "RTS GAME"
+horizontal_alignment = 1
 
 [node name="Play" type="Button" parent="VBox" unique_id=1138925868]
 layout_mode = 2
@@ -48,10 +49,15 @@ text = "Play"
 layout_mode = 2
 text = "Settings"
 
+[node name="Howtoplay" type="Button" parent="VBox" unique_id=386393942]
+layout_mode = 2
+text = "How to play"
+
 [node name="Quit" type="Button" parent="VBox" unique_id=37842244]
 layout_mode = 2
 text = "Quit"
 
 [connection signal="pressed" from="VBox/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="VBox/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="VBox/Howtoplay" to="." method="_on_howtoplay_pressed"]
 [connection signal="pressed" from="VBox/Quit" to="." method="_on_quit_pressed"]

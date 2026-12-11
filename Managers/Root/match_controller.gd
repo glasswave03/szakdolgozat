@@ -37,11 +37,13 @@ func setup_match(players: Array[Player], map_id: int) -> bool:
 		map_controller.spawn_starting_town_hall(players[i], i)
 		map_controller.spawn_starting_peasants(players[i], i)
 		
-		if players[i] != PlayerManager.local_player:
-			print(players[i], " is a bot player")
+		if players[i].is_ai:
+			print(players[i], " is a bot player, added to map controller")
+			map_controller.add_computer_player(players[i])
 	
 	Global.game_manager.current_scene = self
 	get_tree().paused = false
+	map_controller.camera.global_position = map.spawn_points[0]
 	
 	return true
 

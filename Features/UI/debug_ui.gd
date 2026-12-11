@@ -5,7 +5,7 @@ extends Control
 
 
 func _process(_delta: float) -> void:
-	if Global.game_manager.match_controller == null:
+	if Global.game_manager.current_scene != Global.game_manager.match_controller:
 		pause_button.hide()
 	else:
 		pause_button.show()

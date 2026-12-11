@@ -8,6 +8,8 @@ signal targeted(object: BaseObject)
 
 @export var gold_cost: int = 0
 @export var object: Resource
+
+var is_counted: bool = false
 var owner_player: Player = null
 var health: float:
 	set = set_health

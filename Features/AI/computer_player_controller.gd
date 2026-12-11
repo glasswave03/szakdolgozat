@@ -6,6 +6,7 @@ const HOUSE_SCENE: PackedScene = preload("res://Features/Objects/Buildings/house
 const STRATEGY_INTERVAL: float = 1.0
 const WARRIOR_TARGET: int = 5
 const ARCHER_TARGET: int = 2
+const PEASANT_TARGET: int = 5
 
 var player: Player
 var map_controller: MapController
@@ -15,6 +16,7 @@ var strategy_running: bool = false
 var army_launched: bool = false
 var ready_units: Array[BaseUnit] = []
 var deployed_units: Array[BaseUnit] = []
+var peasants: Array[PeasantUnit] = []
 
 
 func setup(_player: Player, _map_controller: MapController) -> void:
@@ -60,6 +62,32 @@ func run_strategy() -> void:
 	strategy_running = false
 
 
+func queue_peasant() -> void:
+	var town_hall := get_nearest_town_hall(home_position)
+	var peasant_template := PeasantUnit.create_unit()
+	var peasant_cost := peasant_template.gold_cost
+	
+	while not has_enough_peasants() and player.gold >= peasant_cost:
+		town_hall.unit_factory.queue_unit("Peasant")
+
+
+func has_enough_peasants() -> bool:
+	peasants.clear()
+	
+	for object: Node in map_controller.map.get_children():
+		if not object is PeasantUnit:
+			continue
+		var peasant := object as PeasantUnit
+		
+		if peasant.owner_player == player:
+			peasants.append(peasant)
+	
+	if peasants.size() >= PEASANT_TARGET:
+		return true
+	
+	return false
+
+
 func assign_workers_to_gold() -> void:
 	for object: Node in map_controller.map.get_children():
 		if not object is PeasantUnit:
@@ -68,6 +96,10 @@ func assign_workers_to_gold() -> void:
 		var peasant := object as PeasantUnit
 		if peasant.owner_player != player:
 			continue
+		
+		if not has_enough_peasants():
+			queue_peasant()
+		
 		if is_instance_valid(peasant.target):
 			if not peasant.target is GoldMine:
 				continue
@@ -144,6 +176,7 @@ func build_structure(scene: PackedScene, town_hall: TownHallBuilding) -> BaseBui
 	
 	var tilemap := map_controller.tilemap
 	var anchor_cell := tilemap.local_to_map(tilemap.to_local(town_hall.global_position))
+	
 	for radius in range(2, 7):
 		for y in range(-radius, radius + 1):
 			for x in range(-radius, radius + 1):
@@ -158,13 +191,11 @@ func build_structure(scene: PackedScene, town_hall: TownHallBuilding) -> BaseBui
 				)
 				if building != null:
 					return building
+	
 	return null
 
 
 func queue_army(barracks: BarracksBuilding) -> void:
-	if not barracks.has_unit_factory():
-		return
-
 	prune_unit_groups()
 	var warrior_count := count_units_of_type(ready_units).x
 	var archer_count := count_units_of_type(ready_units).y
@@ -194,7 +225,7 @@ func is_wave_ready() -> bool:
 func dispatch_wave() -> bool:
 	if not is_wave_ready():
 		return false
-
+	
 	prune_unit_groups()
 	for unit: BaseUnit in ready_units:
 		deployed_units.append(unit)

@@ -15,7 +15,7 @@ func check_unit() -> void:
 	for object: BaseObject in get_tree().get_nodes_in_group("Selectable"):
 		var object_pos: Vector2 = object.global_position
 		#TODO: check for an area instead of a point
-		if selected_rect.has_point(object_pos):
+		if selected_rect.has_point(object_pos) and can_select(object):
 			object.select()
 		else:
 			object.deselect()
@@ -73,19 +73,47 @@ func select_objects(objects: Array[BaseObject]) -> void:
 		add_to_selection(object)
 	
 	changed.emit(selected_objects)
+	print(selected_objects)
 
 
 func _on_dragbox_released(rect: Rect2) -> void:
+	var all_objects: Array[Node] = get_tree().get_nodes_in_group("Selectable")
 	var objects: Array[BaseObject] = []
+	var has_units := false
+	var first_building: BaseBuilding = null
 	
 	selected_rect = rect
-	#TODO: if the selection has units, only select units
-	#TODO: if the selection doesnt have units and has multiple buildings, only select the first building
-	for object: BaseObject in get_tree().get_nodes_in_group("Selectable"):
-		if can_select(object) and object.select_mode:
+	
+	var i := 0
+	while i <= all_objects.size()-1:
+		var object := all_objects[i]
+		if can_select(object as BaseObject) and object.select_mode:
+			if object is BaseUnit:
+				has_units = true
+			
 			objects.append(object)
 		else:
 			object.deselect()
+		
+		i += 1
+	
+	var j := 0
+	while j <= objects.size()-1:
+		var object := objects[j]
+		if has_units:
+			if object is BaseBuilding:
+				object.deselect()
+				objects.remove_at(j)
+				continue
+		else:
+			if first_building == null:
+				first_building = object
+				objects.append(object)
+			else:
+				object.deselect()
+				objects.remove_at(j)
+		
+		j += 1
 	
 	select_objects(objects)
 

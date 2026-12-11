@@ -28,7 +28,6 @@ func target_check() -> void:
 		return
 	
 	if attack_cooldown <= 0.0:
-		print("targeted: ", target.name)
 		attack_cooldown = combat_resource.attack_rate
 		
 		if target.team != team and target is not GoldMine:
@@ -61,8 +60,6 @@ func collect_gold() -> void:
 	
 	assigned_goldmine.take_damage(value)
 	current_gold += value
-	
-	print(name, " collected ", value, " gold, holding: ", current_gold, "/", max_gold)
 
 
 func take_gold_to_town_hall() -> void:
@@ -96,7 +93,6 @@ func _get_closest_town_hall() -> TownHallBuilding:
 
 func deposit_gold() -> void:
 	deposit.emit(current_gold, owner_player)
-	print("deposit success ", owner_player.display_name, " has ", owner_player.gold)
 	current_gold = 0
 
 

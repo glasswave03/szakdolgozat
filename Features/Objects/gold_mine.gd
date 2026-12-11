@@ -32,4 +32,3 @@ func _on_depleted() -> void:
 
 func take_damage(amount: float) -> void:
 	gold_amount -= int(amount)
-	print(gold_amount, " gold remaining in mine")

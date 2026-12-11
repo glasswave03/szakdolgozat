@@ -4,6 +4,7 @@ const MAIN_MENU: String = "res://Menus/main_menu.tscn"
 const SETTINGS_MENU: String = "res://Menus/settings_menu.tscn"
 const LOBBY_MENU: String = "res://Menus/lobby_menu.tscn"
 const GAMEOVER_MENU: String = "res://Menus/game_over_menu.tscn"
+const HOWTOPLAY_MENU: String = "res://Menus/howtoplay_menu.tscn"
 
 const SaveLocation = "user://save.json"
 const SettingsPath = "user://settings.json"
