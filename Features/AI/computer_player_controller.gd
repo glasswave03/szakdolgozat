@@ -129,8 +129,9 @@ func ensure_population_capacity(barracks: BarracksBuilding) -> void:
 		return
 
 	prune_unit_groups()
-	var ready_warriors := count_units_of_type(ready_units).x
-	var ready_archers := count_units_of_type(ready_units).y
+	var ready_counts := count_units_of_type(ready_units)
+	var ready_warriors := ready_counts.x
+	var ready_archers := ready_counts.y
 	var queued_warriors := 0
 	var queued_archers := 0
 	var queued_population := 0
@@ -197,8 +198,9 @@ func build_structure(scene: PackedScene, town_hall: TownHallBuilding) -> BaseBui
 
 func queue_army(barracks: BarracksBuilding) -> void:
 	prune_unit_groups()
-	var warrior_count := count_units_of_type(ready_units).x
-	var archer_count := count_units_of_type(ready_units).y
+	var ready_counts := count_units_of_type(ready_units)
+	var warrior_count := ready_counts.x
+	var archer_count := ready_counts.y
 	var factory := barracks.unit_factory
 	for queued_unit: BaseUnit in factory.spawn_queue:
 		if queued_unit is WarriorUnit:
@@ -218,8 +220,8 @@ func queue_army(barracks: BarracksBuilding) -> void:
 
 
 func is_wave_ready() -> bool:
-	return count_units_of_type(ready_units).x >= WARRIOR_TARGET \
-		and count_units_of_type(ready_units).y >= ARCHER_TARGET
+	var ready_counts := count_units_of_type(ready_units)
+	return ready_counts.x >= WARRIOR_TARGET and ready_counts.y >= ARCHER_TARGET
 
 
 func dispatch_wave() -> bool:
@@ -241,19 +243,14 @@ func _on_unit_spawned(unit: BaseUnit, _rally_pos: Vector2) -> void:
 
 
 func prune_unit_groups() -> void:
-	var i: int = 0
-	while i < ready_units.size() - 1:
-		var unit := ready_units[i]
-		if not is_instance_valid(unit):
-			ready_units.remove_at(i)
-		i += 1
-	
-	i = 0
-	while i < deployed_units.size() - 1:
-		var unit := deployed_units[i]
-		if not is_instance_valid(unit):
-			deployed_units.remove_at(i)
-		i += 1
+	_prune_invalid_units(ready_units)
+	_prune_invalid_units(deployed_units)
+
+
+func _prune_invalid_units(units: Array[BaseUnit]) -> void:
+	for index in range(units.size() - 1, -1, -1):
+		if not is_instance_valid(units[index]):
+			units.remove_at(index)
 
 
 func count_units_of_type(units_to_count: Array[BaseUnit]) -> Vector2i:
@@ -295,62 +292,32 @@ func get_owned_barracks() -> Array[BarracksBuilding]:
 
 
 func get_nearest_town_hall(position: Vector2) -> TownHallBuilding:
-	var closest: TownHallBuilding
-	var closest_distance: float = INF
-	for object: Node in map_controller.map.get_children():
-		if not object is TownHallBuilding:
-			continue
-		var town_hall := object as TownHallBuilding
-		if town_hall.owner_player != player:
-			continue
-		var distance := position.distance_squared_to(town_hall.global_position)
-		if distance < closest_distance:
-			closest = town_hall
-			closest_distance = distance
-	
-	return closest
+	return _get_nearest_object(
+		map_controller.map.get_children(),
+		position,
+		func(object: BaseObject) -> bool:
+			return object is TownHallBuilding and object.owner_player == player
+	) as TownHallBuilding
 
 
 func get_nearest_gold_mine(position: Vector2) -> GoldMine:
-	var closest: GoldMine
-	var closest_distance: float = INF
-
-	for object: Node in map_controller.map.mines.get_children():
-		if not object is GoldMine:
-			continue
-		var mine := object as GoldMine
-		if mine.is_depleted:
-			continue
-		var distance := position.distance_squared_to(mine.global_position)
-		if distance < closest_distance:
-			closest = mine
-			closest_distance = distance
-	
-	return closest
+	return _get_nearest_object(
+		map_controller.map.mines.get_children(),
+		position,
+		func(object: BaseObject) -> bool:
+			return object is GoldMine and not (object as GoldMine).is_depleted
+	) as GoldMine
 
 
 func get_nearest_enemy_unit(ai_only: bool = false) -> BaseUnit:
-	var closest: BaseUnit
-	var closest_distance: float = INF
-
-	for object: Node in map_controller.map.get_children():
-		if not object is BaseUnit:
-			continue
-		
-		var unit := object as BaseUnit
-
-		if unit.owner_player == null or unit.owner_player == player:
-			continue
-		if ai_only and not unit.owner_player.is_ai:
-			continue
-		
-		var distance := home_position.distance_squared_to(unit.global_position)
-
-		if distance < closest_distance:
-			closest = unit
-			closest_distance = distance
-	
-	return closest
+	return _get_nearest_object(
+		map_controller.map.get_children(),
+		home_position,
+		func(object: BaseObject) -> bool:
+			if not object is BaseUnit:
+				return false
+			return _is_enemy_object(object, ai_only)
+	) as BaseUnit
 
 
 func get_enemy_base(ai_only: bool = false) -> BaseBuilding:
@@ -363,7 +330,7 @@ func get_enemy_base(ai_only: bool = false) -> BaseBuilding:
 		
 		var building := object as BaseBuilding
 
-		if building.owner_player == null or building.owner_player == player:
+		if not _is_enemy_object(building, ai_only):
 			continue
 		if ai_only and not building.owner_player.is_ai:
 			continue
@@ -377,3 +344,29 @@ func get_enemy_base(ai_only: bool = false) -> BaseBuilding:
 				return building
 	
 	return closest
+
+
+func _get_nearest_object(
+	objects: Array,
+	position: Vector2,
+	is_candidate: Callable
+) -> BaseObject:
+	var closest: BaseObject
+	var closest_distance: float = INF
+	for object: Node in objects:
+		if not object is BaseObject:
+			continue
+		var candidate := object as BaseObject
+		if not is_candidate.call(candidate):
+			continue
+		var distance := position.distance_squared_to(candidate.global_position)
+		if distance < closest_distance:
+			closest = candidate
+			closest_distance = distance
+	return closest
+
+
+func _is_enemy_object(object: BaseObject, ai_only: bool) -> bool:
+	if object.owner_player == null or object.owner_player == player:
+		return false
+	return not ai_only or object.owner_player.is_ai
