@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cckdkl5kf0yca" path="res://Features/UI/barracks_buttons.tscn" id="3_14vbv"]
 [ext_resource type="PackedScene" uid="uid://bjblhh6bitsmm" path="res://Features/UI/house_buttons.tscn" id="4_drb6n"]
 [ext_resource type="PackedScene" uid="uid://bhdb1r3xrrgs2" path="res://Features/UI/town_hall_buttons.tscn" id="5_3mp70"]
+[ext_resource type="PackedScene" uid="uid://sd5rr34uwhjb" path="res://Features/UI/buildings_buttons.tscn" id="6_opt0w"]
 
 [node name="OverlayUI" type="Control" unique_id=1841617272]
 process_mode = 3
@@ -36,18 +37,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 color = Color(0.5931336, 0.59313357, 0.59313357, 1)
-
-[node name="Label" type="Label" parent="Layout/ColorRect" unique_id=1766349172]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -100.0
-offset_right = 70.0
-offset_bottom = -77.0
-grow_vertical = 0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Selected:"
 
 [node name="ButtonUI" type="Control" parent="Layout" unique_id=41284623]
 process_mode = 3
@@ -109,6 +98,18 @@ offset_top = -31.0
 grow_horizontal = 0
 grow_vertical = 0
 
+[node name="BuildingsButtons" parent="Layout/ButtonUI" unique_id=1471681141 instance=ExtResource("6_opt0w")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -226.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+
 [node name="UnitUI" type="Control" parent="Layout" unique_id=277777754]
 layout_mode = 1
 anchors_preset = 7
@@ -127,9 +128,9 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -560.0
+offset_left = -635.0
 offset_top = -97.0
-offset_right = 441.0
+offset_right = 400.0
 grow_horizontal = 0
 grow_vertical = 0
 columns = 5
@@ -171,3 +172,4 @@ text = "Population: 0/0"
 [editable path="Layout/ButtonUI/BarracksButtons"]
 [editable path="Layout/ButtonUI/HouseButtons"]
 [editable path="Layout/ButtonUI/TownHallButtons"]
+[editable path="Layout/ButtonUI/BuildingsButtons"]

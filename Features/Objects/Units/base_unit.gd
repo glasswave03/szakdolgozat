@@ -63,8 +63,12 @@ func _process(delta: float) -> void:
 		#TODO: await animation before moving/attacking again
 		target_check()
 	
+	if not current_path.is_empty() and current_path[current_path.size()-1] == current_cell:
+		current_path.clear()
+	
 	if current_path.is_empty() or current_path_index >= current_path.size():
 		return
+	
 	
 	next_cell = current_path[current_path_index]
 	

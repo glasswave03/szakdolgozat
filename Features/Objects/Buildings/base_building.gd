@@ -66,7 +66,6 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 			clicked.emit(self, event)
 		
 		if event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
-			#TODO: maybe this isnt how this should be done?
 			targeted.emit(self)
 
 

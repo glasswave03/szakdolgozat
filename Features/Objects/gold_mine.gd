@@ -15,7 +15,6 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 			clicked.emit(self, event)
 		if event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			targeted.emit(self)
-			get_tree().get_root().set_input_as_handled()
 
 
 func _process(_delta: float) -> void:

@@ -73,7 +73,6 @@ func select_objects(objects: Array[BaseObject]) -> void:
 		add_to_selection(object)
 	
 	changed.emit(selected_objects)
-	print(selected_objects)
 
 
 func _on_dragbox_released(rect: Rect2) -> void:

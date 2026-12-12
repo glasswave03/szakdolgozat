@@ -1,10 +1,19 @@
 class_name WarriorUnit extends BaseUnit
 
 @onready var detection: Area2D = $Detection
+var detected_objects: Array[BaseObject] = []
 
 
 func _ready() -> void:
 	super()
+
+
+func _process(delta: float) -> void:
+	super(delta)
+	
+	if (target == null or not is_instance_valid(target)) and not detected_objects.is_empty():
+		if current_path.is_empty():
+			target = detected_objects.front()
 
 
 static func create_unit() -> WarriorUnit:
@@ -19,25 +28,27 @@ static func create_unit() -> WarriorUnit:
 
 
 func _on_detection_area_entered(area: Area2D) -> void:
-	if area is BaseUnit:
-		if area.team != team and (target == null or not is_instance_valid(target)):
-			target = area
+	if area is BaseBuilding or area is BaseUnit:
+		if area.team != team:
+			if target == null or not is_instance_valid(target):
+				target = area
+			detected_objects.append(area)
 
 
 func _on_detection_area_exited(area: Area2D) -> void:
+	if detected_objects.is_empty() or not detected_objects.has(area as BaseObject):
+		target = null
+		return
+	
 	if area == target:
 		target = null
-
-
-func _on_area_entered(area: Area2D) -> void:
-	if area is BaseUnit:
-		if area.team != team and (target == null or not is_instance_valid(target)):
-			target = area
-
-
-func _on_area_exited(area: Area2D) -> void:
-	if area == target:
-		target = null
+		detected_objects.erase(area)
+		
+		if not detected_objects.is_empty():
+			target = detected_objects.front()
+	
+	if detected_objects.has(area):
+		detected_objects.erase(area)
 
 
 func target_check() -> void:

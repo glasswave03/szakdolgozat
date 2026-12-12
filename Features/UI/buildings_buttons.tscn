@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://sd5rr34uwhjb"]
+
+[node name="BuildingsButtons" type="GridContainer" unique_id=1471681141]
+columns = 3
+
+[node name="BarracksButton" type="Button" parent="." unique_id=307170461]
+layout_mode = 2
+text = "Barracks"
+
+[node name="HouseButton" type="Button" parent="." unique_id=771447333]
+layout_mode = 2
+text = "House"
+
+[node name="TownHallButton" type="Button" parent="." unique_id=202635855]
+layout_mode = 2
+text = "Town Hall"

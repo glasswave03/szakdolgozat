@@ -42,3 +42,15 @@ func toggle_detection(soldiers: Array[BaseUnit]) -> void:
 	
 	for unit in soldiers:
 		unit.detection.monitoring = !toggle
+
+
+func preview_barracks() -> void:
+	pass
+
+
+func preview_house() -> void:
+	pass
+
+
+func preview_town_hall() -> void:
+	pass

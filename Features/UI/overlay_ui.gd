@@ -10,6 +10,7 @@ signal detection_toggle_requested(units: Array[BaseUnit])
 @onready var barracks_buttons: GridContainer = $Layout/ButtonUI/BarracksButtons
 @onready var town_hall_buttons: GridContainer = $Layout/ButtonUI/TownHallButtons
 @onready var house_buttons: GridContainer = $Layout/ButtonUI/HouseButtons
+@onready var buildings_buttons: GridContainer = $Layout/ButtonUI/BuildingsButtons
 @onready var button_ui: Control = $Layout/ButtonUI
 @onready var unit_ui: Control = $Layout/UnitUI
 @onready var unit_grid: GridContainer = $Layout/UnitUI/Grid
@@ -24,7 +25,8 @@ var unit_buttons: Array[Button] = []
 
 
 func _ready() -> void:
-	button_ui.hide()
+	hide_button_ui()
+	buildings_buttons.show()
 	unit_ui.hide()
 
 
@@ -56,15 +58,15 @@ func _on_toggle_button_pressed() -> void:
 
 
 func _on_selection_changed(objects: Array[BaseObject]) -> void:
-	if not objects.is_empty(): 
-		button_ui.show()
-	
 	has_unit = false
 	units = []
 	buildings = []
 	
 	hide_button_ui()
 	clear_unit_buttons()
+	
+	if objects.is_empty():
+		buildings_buttons.show()
 	
 	for object: BaseObject in objects:
 		if object is BaseBuilding:
@@ -131,3 +133,15 @@ func get_barracks() -> Array[BarracksBuilding]:
 		if building is BarracksBuilding:
 			barracks.append(building)
 	return barracks
+
+
+func _on_barracks_button_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_house_button_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_town_hall_button_pressed() -> void:
+	pass # Replace with function body.

@@ -94,7 +94,8 @@ func place_building(global_pos: Vector2) -> void:
 	#TODO: make deposit work with solid tiles too
 	# ? take the closest cell to the unit and offset one cell towards the unit
 	# on_area_entered would handle deposit
-	#make_cells_solid(cells)
+	if building_preview is not TownHallBuilding:
+		make_cells_solid(cells)
 	
 	building_preview.setup(PlayerManager.local_player)
 	building_preview.placed.emit(cells)

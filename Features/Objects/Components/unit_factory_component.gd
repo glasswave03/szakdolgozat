@@ -11,7 +11,6 @@ const QUEUE_LIMIT: int = 5
 @onready var rally_point: Sprite2D = $RallyPoint
 
 var spawn_time: float
-var spawn_offset: Vector2 = Vector2(-10, 70)
 var spawn_queue: Array[BaseUnit] = []
 
 
@@ -92,7 +91,6 @@ func _on_spawn_timer_timeout() -> void:
 		return
 	
 	make_unit()
-	print("remaining: ", spawn_queue)
 	
 	if not spawn_queue.is_empty():
 		start_timer()
@@ -102,12 +100,34 @@ func make_unit() -> void:
 	var unit: BaseUnit = spawn_queue.pop_front()
 	var map_controller := Global.game_manager.match_controller.map_controller
 	var building_owner := building.owner_player
+	var building_cell := map_controller.tilemap.local_to_map(map_controller.tilemap.to_local(building.global_position))
+	var spawn_cell := find_closest_walkable_cell(building_cell)
+	var global_pos := map_controller.tilemap.to_global(map_controller.tilemap.map_to_local(spawn_cell))
 	
 	building.add_sibling(unit)
-	unit.global_position += building.global_position + spawn_offset
-	unit.setup(Vector2i(unit.global_position), map_controller, building_owner)
+	
+	unit.global_position = global_pos
+	unit.setup(spawn_cell, map_controller, building_owner)
 	
 	unit_spawned.emit(unit, rally_point.global_position)
+
+
+func find_closest_walkable_cell(from_cell: Vector2i) -> Vector2i:
+	var closest_cell: Vector2i
+	var closest_distance_squared: float = INF
+	var map_controller := Global.game_manager.match_controller.map_controller
+	
+	for cell: Vector2i in map_controller.tilemap.get_used_cells():
+		var tile_data := map_controller.tilemap.get_cell_tile_data(cell)
+		if tile_data == null or not tile_data.get_custom_data("walkable"):
+			continue
+		
+		var distance_squared := from_cell.distance_squared_to(cell)
+		if closest_cell == null or distance_squared < closest_distance_squared:
+			closest_cell = cell
+			closest_distance_squared = distance_squared
+	
+	return closest_cell
 
 
 func start_timer() -> void:

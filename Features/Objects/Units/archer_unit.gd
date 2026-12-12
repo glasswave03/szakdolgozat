@@ -2,16 +2,22 @@ class_name ArcherUnit extends BaseUnit
 
 const ARROW = preload("uid://k3djstmlrtdl")
 
+var detected_objects: Array[BaseObject] = []
+
 @onready var detection: Area2D = $Detection
-@onready var sprite: AnimatedSprite2D = $Sprite
+@onready var animation: AnimatedSprite2D = $Sprite
 
 
 func _process(delta: float) -> void:
 	super(delta)
 	if not current_path.is_empty() and current_path[current_path.size()-1] != current_cell:
-		sprite.play("run")
+		animation.play("run")
 	elif target == null:
-		sprite.play("idle")
+		animation.play("idle")
+	
+	if (target == null or not is_instance_valid(target)) and not detected_objects.is_empty():
+		if current_path.is_empty():
+			target = detected_objects.front()
 
 
 func target_check() -> void:
@@ -33,7 +39,7 @@ func target_check() -> void:
 
 
 func fire_arrow() -> void:
-	sprite.play("attack")
+	animation.play("attack")
 	var arrow := ARROW.instantiate()
 	arrow.spawn_pos = global_position
 	arrow.target = target
@@ -53,11 +59,22 @@ static func create_unit() -> ArcherUnit:
 
 
 func _on_detection_area_entered(area: Area2D) -> void:
-	if area is BaseUnit:
-		if area.team != team and (target == null or not is_instance_valid(target)):
-			target = area
+	if area is BaseBuilding or area is BaseUnit:
+		if area.team != team:
+			if target == null or not is_instance_valid(target):
+				target = area
+			detected_objects.append(area)
 
 
 func _on_detection_area_exited(area: Area2D) -> void:
+	if detected_objects.is_empty() or not detected_objects.has(area as BaseObject):
+		target = null
+		return
+	
 	if area == target:
 		target = null
+		detected_objects.erase(area)
+		target = detected_objects.front()
+	
+	if detected_objects.has(area):
+		detected_objects.erase(area)

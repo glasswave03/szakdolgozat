@@ -57,8 +57,6 @@ collision_layer = 0
 [node name="Shape" type="CollisionShape2D" parent="Detection" unique_id=791768245]
 shape = SubResource("CircleShape2D_8c242")
 
-[connection signal="area_entered" from="." to="." method="_on_area_entered"]
-[connection signal="area_exited" from="." to="." method="_on_area_exited"]
 [connection signal="damaged" from="." to="." method="_on_damaged"]
 [connection signal="death" from="." to="." method="_on_death"]
 [connection signal="input_event" from="." to="." method="_on_input_event"]
