@@ -2,6 +2,7 @@ class_name WarriorUnit extends BaseUnit
 
 @onready var detection: Area2D = $Detection
 var detected_objects: Array[BaseObject] = []
+@onready var animation: AnimatedSprite2D = $Sprite
 
 
 func _ready() -> void:
@@ -14,6 +15,11 @@ func _process(delta: float) -> void:
 	if (target == null or not is_instance_valid(target)) and not detected_objects.is_empty():
 		if current_path.is_empty():
 			target = detected_objects.front()
+	
+	if not current_path.is_empty() and current_path[current_path.size()-1] != current_cell:
+		animation.play("run")
+	elif target == null:
+		animation.play("idle")
 
 
 static func create_unit() -> WarriorUnit:
@@ -64,5 +70,6 @@ func target_check() -> void:
 	if global_position.distance_to(target.global_position) > attack_range:
 		target_position_update_requested.emit(self, target)
 	elif attack_cooldown <= 0:
+		animation.play("attack")
 		target.take_damage(attack_damage)
 		attack_cooldown = attack_rate

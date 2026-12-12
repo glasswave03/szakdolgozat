@@ -5,7 +5,6 @@ class_name ObjectResource extends Resource
 @export var selectable: bool = true
 @export var selection_size: float
 @export var group: Groups
-var select_mode: bool = false
 
 enum Groups {
 	OBJECT,

@@ -6,10 +6,20 @@ var assigned_goldmine: GoldMine
 var closest_town_hall: TownHallBuilding
 var current_gold: int = 0
 @export var max_gold: int = 12
+@onready var animation: AnimatedSprite2D = $Sprite
+@onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 
 func _ready() -> void:
 	super()
+
+
+func _process(delta: float) -> void:
+	super(delta)
+	if not current_path.is_empty() and current_path[current_path.size()-1] != current_cell:
+		animation.play("run")
+	elif target == null:
+		animation.play("idle")
 
 
 func setup(cell_pos: Vector2i, map_controller: MapController, player: Player) -> void:
@@ -31,12 +41,14 @@ func target_check() -> void:
 		attack_cooldown = combat_resource.attack_rate
 		
 		if target.team != team and target is not GoldMine:
+			animation.play("attack")
 			target.take_damage(attack_damage)
 		elif target is GoldMine:
 			if target.is_depleted or current_gold == max_gold:
 				take_gold_to_town_hall()
 			
 			elif current_gold < max_gold:
+				animation.play("attack")
 				collect_gold()
 		
 		elif target.team == team and target is TownHallBuilding:
@@ -57,6 +69,7 @@ func collect_gold() -> void:
 		value = (gold_per_hit + current_gold) - max_gold
 	else:
 		value = gold_per_hit
+	
 	
 	assigned_goldmine.take_damage(value)
 	current_gold += value
@@ -115,3 +128,8 @@ static func create_unit() -> PeasantUnit:
 	new_unit.object = object_res
 	
 	return new_unit
+
+
+func _on_damaged() -> void:
+	super()
+	audio.play()

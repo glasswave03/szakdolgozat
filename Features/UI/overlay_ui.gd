@@ -5,6 +5,9 @@ signal spawn_warrior_requested(buildings: Array[BarracksBuilding])
 signal spawn_archer_requested(buildings: Array[BarracksBuilding])
 signal destroy_requested(buildings: Array[BaseBuilding])
 signal detection_toggle_requested(units: Array[BaseUnit])
+signal barracks_requested
+signal house_requested
+signal town_hall_requested
 
 @onready var warrior_buttons: GridContainer = $Layout/ButtonUI/WarriorButtons
 @onready var barracks_buttons: GridContainer = $Layout/ButtonUI/BarracksButtons
@@ -37,6 +40,9 @@ func _process(_delta: float) -> void:
 	
 	gold.text = "Gold: " + player_gold
 	population.text = "Population: " + player_pop + "/" + player_max_pop
+	
+	if PlayerManager.local_player.is_ai:
+		buildings_buttons.hide()
 
 
 func _on_spawn_peasant_button_pressed() -> void:
@@ -136,12 +142,12 @@ func get_barracks() -> Array[BarracksBuilding]:
 
 
 func _on_barracks_button_pressed() -> void:
-	pass # Replace with function body.
+	barracks_requested.emit()
 
 
 func _on_house_button_pressed() -> void:
-	pass # Replace with function body.
+	house_requested.emit()
 
 
 func _on_town_hall_button_pressed() -> void:
-	pass # Replace with function body.
+	town_hall_requested.emit()

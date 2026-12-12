@@ -1,5 +1,7 @@
 class_name UIActionService extends RefCounted
 
+var map_controller := Global.game_manager.match_controller.map_controller
+
 
 func spawn_peasant(buildings: Array[TownHallBuilding]) -> void:
 	for building: TownHallBuilding in buildings:
@@ -42,15 +44,3 @@ func toggle_detection(soldiers: Array[BaseUnit]) -> void:
 	
 	for unit in soldiers:
 		unit.detection.monitoring = !toggle
-
-
-func preview_barracks() -> void:
-	pass
-
-
-func preview_house() -> void:
-	pass
-
-
-func preview_town_hall() -> void:
-	pass

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b0rrrmhatuafa"
+path="res://.godot/imported/Abstraction Music - Shimmer Scintellate.ogg-3451ee8dd68dee19ab53fc9ece0a26a1.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Music/Abstraction Music - Shimmer Scintellate.ogg"
+dest_files=["res://.godot/imported/Abstraction Music - Shimmer Scintellate.ogg-3451ee8dd68dee19ab53fc9ece0a26a1.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

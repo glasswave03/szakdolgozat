@@ -11,6 +11,7 @@ signal targeted(object: BaseObject)
 
 var is_counted: bool = false
 var owner_player: Player = null
+var team: PlayerManager.Teams
 var health: float:
 	set = set_health
 
@@ -20,7 +21,7 @@ var selection_color: Color = Color.GREEN
 
 @onready var selection_size: float = object.selection_size
 @onready var selection_offset: Vector2 = Vector2(-selection_size/2, -selection_size/2)
-@onready var select_mode: bool = object.select_mode:
+@onready var select_mode: bool = false:
 	set = set_select_mode
 
 

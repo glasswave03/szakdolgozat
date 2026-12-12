@@ -25,14 +25,18 @@ func _process(_delta: float) -> void:
 	
 	mouse_pos = map.camera.get_global_mouse_position()
 	
-	var local_pos: Vector2 = map.tilemap.to_local(mouse_pos)
-	var map_pos: Vector2i = map.tilemap.local_to_map(local_pos)
-	var snapped_pos: Vector2 = map.tilemap.map_to_local(map_pos)
-	
+	update_preview_position()
+
+
+func update_preview_position() -> void:
+	var local_pos: Vector2 = tilemap.to_local(mouse_pos)
+	var map_pos: Vector2i = tilemap.local_to_map(local_pos)
+	var snapped_pos: Vector2 = tilemap.map_to_local(map_pos)
 	var size: Vector2 = building_preview.building_res.size
-	var half_tile: Vector2 = map.tilemap.tile_set.tile_size / 2
+	var half_tile: Vector2 = tilemap.tile_set.tile_size / 2
 	var offset := Vector2(size.x/2, size.y/2) - half_tile
-	building_preview.position = snapped_pos + offset
+	building_preview.position = map.to_local(tilemap.to_global(snapped_pos + offset))
+
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -49,43 +53,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				exit_preview()
 		#TODO: move these into UI buttons on peasant selected
 		if event.pressed and event.keycode == KEY_W:
-			if not placing_building:
-				building_preview = preview_building(
-					BarracksScene, 
-					map, 
-					map.tilemap, 
-					mouse_pos
-					)
-				placing_building = true
-			
-			if not PlayerManager.local_player.can_afford(building_preview):
-				exit_preview()
+			preview_barracks()
 		
-		if event.pressed and event.keycode == KEY_E:
-			if not placing_building:
-				building_preview = preview_building(
-					HouseScene, 
-					map, 
-					map.tilemap,
-					mouse_pos
-					)
-				placing_building = true
-			
-			if not PlayerManager.local_player.can_afford(building_preview):
-				exit_preview()
+		elif event.pressed and event.keycode == KEY_E:
+			preview_house()
 		
-		if event.pressed and event.keycode == KEY_R:
-			if not placing_building:
-				building_preview = preview_building(
-					TownHallScene, 
-					map, 
-					map.tilemap, 
-					mouse_pos
-					)
-				placing_building = true
-#			
-			if not PlayerManager.local_player.can_afford(building_preview):
-				exit_preview()
+		elif event.pressed and event.keycode == KEY_R:
+			preview_town_hall()
 
 
 func place_building(global_pos: Vector2) -> void:
@@ -222,6 +196,33 @@ func _on_building_destroyed(building: BaseBuilding) -> void:
 
 
 func exit_preview() -> void:
-	building_preview.call_deferred("queue_free")
+	building_preview.queue_free()
 	building_preview = null
 	placing_building = false
+
+
+func preview_barracks() -> void:
+	start_preview(BarracksScene)
+
+
+func preview_house() -> void:
+	start_preview(HouseScene)
+
+
+func preview_town_hall() -> void:
+	start_preview(TownHallScene)
+
+
+func start_preview(scene: PackedScene) -> void:
+	if placing_building:
+		exit_preview()
+	var preview := scene.instantiate() as BaseBuilding
+	if not PlayerManager.local_player.can_afford(preview):
+		preview.free()
+		return
+	building_preview = preview
+	map.add_child(building_preview)
+	building_preview.modulate = building_preview.placement_color
+	placing_building = true
+	mouse_pos = map.camera.get_global_mouse_position()
+	update_preview_position()

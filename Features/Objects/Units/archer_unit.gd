@@ -74,6 +74,8 @@ func _on_detection_area_exited(area: Area2D) -> void:
 	if area == target:
 		target = null
 		detected_objects.erase(area)
+		if detected_objects.is_empty():
+			return
 		target = detected_objects.front()
 	
 	if detected_objects.has(area):

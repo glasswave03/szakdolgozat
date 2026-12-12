@@ -107,6 +107,10 @@ func make_ui() -> void:
 	ui.spawn_archer_requested.connect(ui_actions.spawn_archer)
 	ui.destroy_requested.connect(ui_actions.destroy_selected_buildings)
 	ui.detection_toggle_requested.connect(ui_actions.toggle_detection)
+	
+	ui.barracks_requested.connect(placement.preview_barracks)
+	ui.house_requested.connect(placement.preview_house)
+	ui.town_hall_requested.connect(placement.preview_town_hall)
 
 
 func spawn_starting_peasants(player: Player, counter: int) -> void:

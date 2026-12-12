@@ -25,7 +25,7 @@ gold_cost = 100
 object = ExtResource("3_nfxtr")
 metadata/_custom_type_script = "uid://ra6knyinp1ee"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=483246648]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=483246648]
 texture = SubResource("AtlasTexture_8c242")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=265545126]

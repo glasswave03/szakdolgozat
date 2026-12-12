@@ -2,12 +2,12 @@ class_name SelectionManager extends Node
 
 signal changed(objects: Array[BaseObject])
 
-var selected_rect : Rect2:
+var selected_rect: Rect2:
 	set(value):
 		selected_rect = value
 		check_unit()
 
-var selected_objects : Array[BaseObject]
+var selected_objects: Array[BaseObject]
 
 
 func check_unit() -> void:
@@ -84,7 +84,7 @@ func _on_dragbox_released(rect: Rect2) -> void:
 	selected_rect = rect
 	
 	var i := 0
-	while i <= all_objects.size()-1:
+	while i <= all_objects.size() - 1:
 		var object := all_objects[i]
 		if can_select(object as BaseObject) and object.select_mode:
 			if object is BaseUnit:
@@ -97,7 +97,7 @@ func _on_dragbox_released(rect: Rect2) -> void:
 		i += 1
 	
 	var j := 0
-	while j <= objects.size()-1:
+	while j <= objects.size() - 1:
 		var object := objects[j]
 		if has_units:
 			if object is BaseBuilding:
@@ -144,4 +144,4 @@ func _on_unit_button_pressed(unit: BaseUnit) -> void:
 
 
 func can_select(object: BaseObject) -> bool:
-	return object.belongs_to_local_player()
+	return object.belongs_to_local_player() and not PlayerManager.local_player.is_ai

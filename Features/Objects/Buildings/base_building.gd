@@ -9,7 +9,6 @@ var is_overlapping: bool = false
 var overlap_counter: int = 0
 var overlap_color: Color = Color(1, 0, 0, 0.3)
 var placement_color: Color = Color(1, 1, 1, 0.3)
-var team: PlayerManager.Teams
 var occupied_cells: Array[Vector2i]
 
 

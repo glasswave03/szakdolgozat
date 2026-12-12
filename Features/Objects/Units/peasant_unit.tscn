@@ -3,16 +3,112 @@
 [ext_resource type="Script" uid="uid://coj654ocf6u3s" path="res://Features/Objects/Units/peasant_unit.gd" id="1_5e6wr"]
 [ext_resource type="Resource" uid="uid://bipgfw7jtooh5" path="res://Features/Resources/peasant_combat_resource.tres" id="3_coot8"]
 [ext_resource type="Resource" uid="uid://cwbkutfou5yjh" path="res://Features/Resources/peasant_object_resource.tres" id="4_1s7ag"]
-[ext_resource type="Texture2D" uid="uid://ca66dlf4w6840" path="res://Assets/Sprites/atlas.png" id="5_c248c"]
+[ext_resource type="Texture2D" uid="uid://c3rb72xqm0fg4" path="res://Assets/Sprites/peasant.png" id="4_5e6wr"]
 [ext_resource type="PackedScene" uid="uid://bp2s5hujrmufv" path="res://Features/Objects/Components/health_bar.tscn" id="6_3npmw"]
+[ext_resource type="AudioStream" uid="uid://5eu76jpvb2yh" path="res://Assets/SFX/hurt.wav" id="6_coot8"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nthv2"]
-atlas = ExtResource("5_c248c")
+[sub_resource type="AtlasTexture" id="AtlasTexture_3npmw"]
+atlas = ExtResource("4_5e6wr")
 region = Rect2(0, 32, 32, 32)
-margin = Rect2(2, 0, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coot8"]
+atlas = ExtResource("4_5e6wr")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1s7ag"]
+atlas = ExtResource("4_5e6wr")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c248c"]
+atlas = ExtResource("4_5e6wr")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhd2k"]
+atlas = ExtResource("4_5e6wr")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xnerw"]
+atlas = ExtResource("4_5e6wr")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d23qo"]
+atlas = ExtResource("4_5e6wr")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gmkg"]
+atlas = ExtResource("4_5e6wr")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v26k1"]
+atlas = ExtResource("4_5e6wr")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hrx3j"]
+atlas = ExtResource("4_5e6wr")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_on2xj"]
+atlas = ExtResource("4_5e6wr")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8c242"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3npmw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coot8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1s7ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c248c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhd2k")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xnerw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d23qo")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3gmkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v26k1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hrx3j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_on2xj")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8c242"]
 size = Vector2(32, 32)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8c242"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("6_coot8")
 
 [node name="Peasant" type="Area2D" unique_id=1546903729]
 script = ExtResource("1_5e6wr")
@@ -24,13 +120,19 @@ gold_cost = 20
 object = ExtResource("4_1s7ag")
 metadata/_custom_type_script = "uid://bn2vaamhphpjd"
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=1235343755]
-texture = SubResource("AtlasTexture_nthv2")
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1749420040]
+sprite_frames = SubResource("SpriteFrames_8c242")
+animation = &"run"
+autoplay = "idle"
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=770254311]
 shape = SubResource("RectangleShape2D_8c242")
 
 [node name="HealthBar" parent="." unique_id=461290454 instance=ExtResource("6_3npmw")]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=175908434]
+stream = SubResource("AudioStreamRandomizer_8c242")
+bus = &"SFX"
 
 [connection signal="damaged" from="." to="." method="_on_damaged"]
 [connection signal="death" from="." to="." method="_on_death"]

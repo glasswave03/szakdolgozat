@@ -2,11 +2,14 @@ class_name GoldMine extends BaseObject
 
 signal depleted
 
-const team := PlayerManager.Teams.TEAM_NEUTRAL
-
 var is_depleted: bool = false
 
 @onready var gold_amount: int = object.max_health
+
+
+func _ready() -> void:
+	super()
+	team = PlayerManager.Teams.TEAM_NEUTRAL
 
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:

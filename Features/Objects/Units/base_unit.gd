@@ -15,7 +15,7 @@ var current_cell: Vector2
 var next_cell: Vector2
 var current_path: PackedVector2Array
 var current_path_index: int
-var team: PlayerManager.Teams
+
 
 @onready var attack_damage: float = combat_resource.attack_damage
 @onready var attack_rate: float = combat_resource.attack_rate
@@ -64,7 +64,8 @@ func _process(delta: float) -> void:
 		target_check()
 	
 	if not current_path.is_empty() and current_path[current_path.size()-1] == current_cell:
-		current_path.clear()
+		if target == null:
+			current_path.clear()
 	
 	if current_path.is_empty() or current_path_index >= current_path.size():
 		return

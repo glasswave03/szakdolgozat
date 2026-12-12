@@ -68,7 +68,8 @@ func queue_peasant() -> void:
 	var peasant_cost := peasant_template.gold_cost
 	
 	while not has_enough_peasants() and player.gold >= peasant_cost:
-		town_hall.unit_factory.queue_unit("Peasant")
+		if not town_hall.unit_factory.queue_unit("Peasant"):
+			break
 
 
 func has_enough_peasants() -> bool:
