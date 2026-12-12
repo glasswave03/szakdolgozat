@@ -167,6 +167,9 @@ text = "Population: 0/0"
 [connection signal="pressed" from="Layout/ButtonUI/HouseButtons/DestroyButton" to="." method="_on_destroy_button_pressed"]
 [connection signal="pressed" from="Layout/ButtonUI/TownHallButtons/SpawnPeasantButton" to="." method="_on_spawn_peasant_button_pressed"]
 [connection signal="pressed" from="Layout/ButtonUI/TownHallButtons/DestroyButton" to="." method="_on_destroy_button_pressed"]
+[connection signal="pressed" from="Layout/ButtonUI/BuildingsButtons/BarracksButton" to="." method="_on_barracks_button_pressed"]
+[connection signal="pressed" from="Layout/ButtonUI/BuildingsButtons/HouseButton" to="." method="_on_house_button_pressed"]
+[connection signal="pressed" from="Layout/ButtonUI/BuildingsButtons/TownHallButton" to="." method="_on_town_hall_button_pressed"]
 
 [editable path="Layout/ButtonUI/WarriorButtons"]
 [editable path="Layout/ButtonUI/BarracksButtons"]
