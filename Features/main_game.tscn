@@ -14,7 +14,8 @@ script = ExtResource("1_l756w")
 
 [node name="MainMenu" parent="." unique_id=169445803 instance=ExtResource("4_3hfp1")]
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=658794070]
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=658794070]
 stream = ExtResource("4_shrfu")
 autoplay = true
 bus = &"Music"
+parameters/looping = true

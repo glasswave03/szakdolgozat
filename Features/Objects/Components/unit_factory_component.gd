@@ -31,34 +31,33 @@ func _process(_delta: float) -> void:
 
 
 func queue_unit(type: String) -> bool:
+	
 	if spawn_queue.size() >= QUEUE_LIMIT:
 		printerr("reached max amount of units in queue!")
 		return false
-
+	
 	var unit: BaseUnit = get_unit_type(type)
 	if unit == null:
-		printerr("Unknown unit type: ", type)
+		printerr("Unknown unit type: " + type)
 		return false
-
+	
 	var player := building.owner_player
 	if player == null:
 		unit.free()
 		printerr("Cannot queue a unit for an unowned building")
 		return false
-
+	
 	var queued_population: int = unit.population
 	for queued_unit: BaseUnit in spawn_queue:
 		queued_population += queued_unit.population
-
+	
 	var has_pop: bool = player.population + queued_population <= player.max_population
 	if not has_pop:
+		var msg := "Not enough population"
+		Global.game_manager.debug_ui.show_error(player, msg)
 		unit.queue_free()
 		return false
-
-	if player.gold < unit.gold_cost:
-		unit.queue_free()
-		return false
-
+	
 	if not player.can_afford(unit):
 		unit.queue_free()
 		return false

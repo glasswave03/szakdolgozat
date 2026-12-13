@@ -5,12 +5,15 @@ columns = 3
 
 [node name="BarracksButton" type="Button" parent="." unique_id=307170461]
 layout_mode = 2
+tooltip_text = "200 gold. Can train warriors and archers"
 text = "Barracks"
 
 [node name="HouseButton" type="Button" parent="." unique_id=771447333]
 layout_mode = 2
+tooltip_text = "100 gold. Gives +10 population capacity"
 text = "House"
 
 [node name="TownHallButton" type="Button" parent="." unique_id=202635855]
 layout_mode = 2
+tooltip_text = "300 gold. Can train peasants and collect gold"
 text = "Town Hall"

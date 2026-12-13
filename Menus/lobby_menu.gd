@@ -2,12 +2,15 @@ extends Control
 
 @onready var players_list: ItemList = $VBoxContainer/GridContainer/PlayersList
 @onready var map_selector: OptionButton = $VBoxContainer/GridContainer/MapSelector
+@onready var error: Label = $MarginContainer/Error
+@onready var players_label: Label = $VBoxContainer/GridContainer/PlayersLabel
 
 var selected_map_id: int
 
 
 func _ready() -> void:
 	Global.game_manager.add_match_controller()
+	error.hide()
 
 
 func _on_start_button_pressed() -> void:
@@ -26,7 +29,8 @@ func _on_start_button_pressed() -> void:
 		queue_free()
 		print("Starting match!")
 	else:
-		printerr("Cannot start game: player count is invalid")
+		error.text = "Cannot start game: player count is invalid"
+		error.show()
 
 
 func _on_add_button_pressed() -> void:
@@ -43,3 +47,11 @@ func _on_players_list_item_selected(index: int) -> void:
 func _on_back_button_pressed() -> void:
 	Global.game_manager.match_controller.queue_free()
 	Global.game_manager.change_scene(Global.MAIN_MENU)
+
+
+func _on_map_selector_item_selected(index: int) -> void:
+	match index:
+		0:
+			players_label.text = "Players (max 4):"
+		1:
+			players_label.text = "Players (max 2):"

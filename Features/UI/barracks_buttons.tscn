@@ -7,12 +7,15 @@ columns = 2
 
 [node name="SpawnWarriorButton" type="Button" parent="." unique_id=1612309557]
 layout_mode = 2
+tooltip_text = "80 gold. Trains a melee unit"
 text = "Spawn warrior"
 
 [node name="SpawnArcherButton" type="Button" parent="." unique_id=862190258]
 layout_mode = 2
+tooltip_text = "60 gold. Trains a ranged unit"
 text = "Spawn archer"
 
 [node name="DestroyButton" type="Button" parent="." unique_id=748885872]
 layout_mode = 2
+tooltip_text = "What do you think it does?"
 text = "Destroy"

@@ -10,4 +10,5 @@ columns = 3
 
 [node name="ToggleButton" type="Button" parent="." unique_id=1704248117]
 layout_mode = 2
+tooltip_text = "Toggles whether units attack nearby enemies"
 text = "Toggle detection"

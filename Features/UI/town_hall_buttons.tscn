@@ -5,6 +5,7 @@ columns = 2
 
 [node name="SpawnPeasantButton" type="Button" parent="." unique_id=1139517082]
 layout_mode = 2
+tooltip_text = "20 gold. Trains workers that gather gold"
 text = "Spawn peasant"
 
 [node name="DestroyButton" type="Button" parent="." unique_id=263493813]

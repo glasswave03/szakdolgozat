@@ -8,7 +8,7 @@ var fps_timer: float = 0.0
 var match_controller: MatchController
 
 @onready var current_scene: Node = $MainMenu
-@onready var fps_label: Label = $Debug/UI/FPSCounter
+@onready var debug_ui: Control = $Debug/UI
 
 
 func _ready() -> void:
@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 	fps_timer += delta
 	if fps_timer > FPS_TIMER_LIMIT:
 		fps_timer = 0.0
-		fps_label.text = "FPS: " + str(Engine.get_frames_per_second())
+		debug_ui.fps_counter.text = "FPS: " + str(Engine.get_frames_per_second())
 
 
 func add_match_controller() -> void:

@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cesn3ccr2dqsj" path="res://Menus/lobby_menu.gd" id="1_gtnpo"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_8c242"]
+font_color = Color(1, 0, 0, 1)
+
 [node name="LobbyMenu" type="Control" unique_id=1305180482]
 process_mode = 3
 layout_mode = 3
@@ -21,6 +24,21 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0.39215687)
 
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=315283053]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 160
+
+[node name="Error" type="Label" parent="MarginContainer" unique_id=287879075]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_8c242")
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=811215547]
 layout_mode = 1
 anchors_preset = 8
@@ -34,6 +52,11 @@ offset_right = 142.0
 offset_bottom = 52.5
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Lobby" type="Label" parent="VBoxContainer" unique_id=2109815492]
+layout_mode = 2
+text = "Lobby"
+horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="VBoxContainer" unique_id=1517875037]
 layout_mode = 2
@@ -58,10 +81,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Add bot player"
 
-[node name="Label" type="Label" parent="VBoxContainer/GridContainer" unique_id=1115422136]
+[node name="PlayersLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=1115422136]
 layout_mode = 2
 size_flags_vertical = 0
-text = "Players:"
+text = "Players (max 4):"
 horizontal_alignment = 2
 
 [node name="PlayersList" type="ItemList" parent="VBoxContainer/GridContainer" unique_id=915033964]
@@ -77,6 +100,7 @@ layout_mode = 2
 text = "Back to main menu"
 
 [connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="item_selected" from="VBoxContainer/GridContainer/MapSelector" to="." method="_on_map_selector_item_selected"]
 [connection signal="pressed" from="VBoxContainer/GridContainer/AddButton" to="." method="_on_add_button_pressed"]
 [connection signal="item_selected" from="VBoxContainer/GridContainer/PlayersList" to="." method="_on_players_list_item_selected"]
 [connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

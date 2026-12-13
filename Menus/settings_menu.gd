@@ -113,13 +113,12 @@ static func set_mute(toggled_on: bool) -> void:
 
 static func set_music_volume(value: float) -> void:
 	var music_bus := AudioServer.get_bus_index("Music")
-	
-	AudioServer.set_bus_volume_db(music_bus, value)
+	AudioServer.set_bus_volume_db(music_bus, linear_to_db(value))
 
 
 static func set_sfx_volume(value: float) -> void:
 	var SFX_bus := AudioServer.get_bus_index("SFX")
-	AudioServer.set_bus_volume_db(SFX_bus, value)
+	AudioServer.set_bus_volume_db(SFX_bus, linear_to_db(value))
 
 
 static func set_resolution(index: int) -> void:

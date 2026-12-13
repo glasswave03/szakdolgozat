@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b3okeu23p7ie1" path="res://Features/UI/debug_ui.gd" id="1_bvga2"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_8c242"]
+font_color = Color(1, 0, 0, 1)
+
 [node name="DebugUI" type="Control" unique_id=30374163]
 process_mode = 3
 layout_mode = 3
@@ -67,6 +70,20 @@ layout_mode = 1
 offset_right = 40.0
 offset_bottom = 23.0
 text = "FPS:"
+
+[node name="Error" type="Label" parent="." unique_id=1821766000]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_8c242")
 
 [connection signal="pressed" from="Pause/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="HBox/PauseButton" to="." method="_on_pause_button_pressed"]

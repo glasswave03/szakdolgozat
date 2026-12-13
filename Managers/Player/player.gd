@@ -27,7 +27,11 @@ func can_afford(thing: BaseObject) -> bool:
 	if thing.gold_cost <= gold:
 		return true
 	
-	printerr("cannot afford ", thing.name)
+	var msg := " cannot afford " + thing.name + ". Need " + str(thing.gold_cost - gold)
+	
+	Global.game_manager.debug_ui.show_error(self, msg)
+	
+	printerr(self.display_name, msg)
 	return false
 
 

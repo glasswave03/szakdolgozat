@@ -4,4 +4,5 @@
 
 [node name="DestroyButton" type="Button" parent="." unique_id=1507278392]
 layout_mode = 2
+tooltip_text = "You will lose your population bonus"
 text = "Destroy"
