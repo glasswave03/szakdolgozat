@@ -38,26 +38,30 @@ alignment = 1
 
 [node name="Label" type="Label" parent="VBox" unique_id=568849002]
 layout_mode = 2
-text = "RTS GAME"
+text = "Pixel Perfect Tactics"
 horizontal_alignment = 1
 
-[node name="Play" type="Button" parent="VBox" unique_id=1138925868]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBox" unique_id=1309586655]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Play" type="Button" parent="VBox/VBoxContainer" unique_id=1138925868]
 layout_mode = 2
 text = "Play"
 
-[node name="Settings" type="Button" parent="VBox" unique_id=309323762]
+[node name="Settings" type="Button" parent="VBox/VBoxContainer" unique_id=309323762]
 layout_mode = 2
 text = "Settings"
 
-[node name="Howtoplay" type="Button" parent="VBox" unique_id=386393942]
+[node name="Howtoplay" type="Button" parent="VBox/VBoxContainer" unique_id=386393942]
 layout_mode = 2
 text = "How to play"
 
-[node name="Quit" type="Button" parent="VBox" unique_id=37842244]
+[node name="Quit" type="Button" parent="VBox/VBoxContainer" unique_id=37842244]
 layout_mode = 2
 text = "Quit"
 
-[connection signal="pressed" from="VBox/Play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="VBox/Settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="VBox/Howtoplay" to="." method="_on_howtoplay_pressed"]
-[connection signal="pressed" from="VBox/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="VBox/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBox/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="VBox/VBoxContainer/Howtoplay" to="." method="_on_howtoplay_pressed"]
+[connection signal="pressed" from="VBox/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
