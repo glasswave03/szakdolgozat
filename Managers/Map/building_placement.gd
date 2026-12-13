@@ -92,11 +92,11 @@ func place_building_for_player(
 	var building := scene.instantiate() as BaseBuilding
 	if building == null:
 		return null
-
+	
 	if player.gold < building.gold_cost:
 		building.free()
 		return null
-
+	
 	var cells := get_building_cells_at(cell_coords, building)
 	var map_controller := Global.game_manager.match_controller.map_controller
 	for cell: Vector2i in cells:
@@ -106,7 +106,7 @@ func place_building_for_player(
 		if map_controller.astar_grid.is_point_solid(cell):
 			building.free()
 			return null
-
+	
 	var tile_center := tilemap.map_to_local(cell_coords)
 	var size: Vector2 = building.building_res.size
 	var half_tile: Vector2 = tilemap.tile_set.tile_size / 2
@@ -115,17 +115,20 @@ func place_building_for_player(
 	map.add_child(building)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-
+	
 	if building.overlap_counter > 0 or player.gold < building.gold_cost:
 		building.queue_free()
 		return null
-
+	
 	player.pay_for(building)
 	building.setup(player)
 	building.placed.emit(cells)
 	building.modulate = Color.WHITE
 	building.death.connect(_on_building_destroyed.bind(building))
-
+	
+	if building_preview is not TownHallBuilding:
+		make_cells_solid(cells)
+	
 	if building.has_unit_factory():
 		building.unit_factory.unit_spawned.connect(map_controller.movement._on_unit_spawned)
 
@@ -224,5 +227,5 @@ func start_preview(scene: PackedScene) -> void:
 	map.add_child(building_preview)
 	building_preview.modulate = building_preview.placement_color
 	placing_building = true
-	mouse_pos = map.camera.get_global_mouse_position()
+	
 	update_preview_position()

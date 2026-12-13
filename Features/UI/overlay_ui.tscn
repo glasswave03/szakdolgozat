@@ -122,18 +122,19 @@ grow_vertical = 0
 mouse_filter = 2
 
 [node name="Grid" type="GridContainer" parent="Layout/UnitUI" unique_id=1895486166]
+custom_maximum_size = Vector2(1035, 100)
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -635.0
-offset_top = -97.0
-offset_right = 400.0
+offset_left = -640.0
+offset_top = -100.0
+offset_right = 395.0
 grow_horizontal = 0
 grow_vertical = 0
-columns = 5
+columns = 15
 
 [node name="Resources" type="Control" parent="Layout" unique_id=48981372]
 layout_mode = 1

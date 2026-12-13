@@ -69,8 +69,8 @@ func astar_grid_setup() -> void:
 	
 	astar_grid.region = tilemap.get_used_rect()
 	astar_grid.cell_size = Vector2(tile_size, tile_size)
-	astar_grid.default_compute_heuristic = AStarGrid2D.HEURISTIC_EUCLIDEAN
-	astar_grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_EUCLIDEAN
+	astar_grid.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
+	astar_grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
 	astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	astar_grid.jumping_enabled = false
 	astar_grid.offset = Vector2(offset, offset)
@@ -159,11 +159,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			groups.handle_group_input(event as InputEventKey, selection)
 		
 		# Debug features
-		if OS.has_feature("debug"):
-			if event.pressed and event.keycode == KEY_Q:
-				map.add_child(debug_spawn_warrior(mouse_pos))
-			if event.pressed and event.keycode == KEY_A:
-				map.add_child(debug_spawn_archer(mouse_pos))
+		#TODO: somehow debug features were available in release builds, fix that
+		# until then, it will be commented out
+		#if OS.has_feature("debug"):
+			#if event.pressed and event.keycode == KEY_Q:
+				#map.add_child(debug_spawn_warrior(mouse_pos))
+			#if event.pressed and event.keycode == KEY_A:
+				#map.add_child(debug_spawn_archer(mouse_pos))
 
 
 func debug_spawn_warrior(mouse_pos: Vector2) -> WarriorUnit:

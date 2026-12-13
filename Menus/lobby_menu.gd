@@ -1,9 +1,10 @@
 extends Control
 
-@onready var players_list: ItemList = $VBoxContainer/GridContainer/PlayersList
+@onready var players_list: ItemList = $VBoxContainer/PlayersList
 @onready var map_selector: OptionButton = $VBoxContainer/GridContainer/MapSelector
 @onready var error: Label = $MarginContainer/Error
 @onready var players_label: Label = $VBoxContainer/GridContainer/PlayersLabel
+@onready var player_button: Button = $VBoxContainer/GridContainer/PlayerButton
 
 var selected_map_id: int
 
@@ -11,6 +12,7 @@ var selected_map_id: int
 func _ready() -> void:
 	Global.game_manager.add_match_controller()
 	error.hide()
+	player_button.disabled = true
 
 
 func _on_start_button_pressed() -> void:
@@ -41,6 +43,8 @@ func _on_add_button_pressed() -> void:
 
 
 func _on_players_list_item_selected(index: int) -> void:
+	if index == 0:
+		player_button.disabled = false
 	players_list.remove_item(index)
 
 
@@ -55,3 +59,9 @@ func _on_map_selector_item_selected(index: int) -> void:
 			players_label.text = "Players (max 4):"
 		1:
 			players_label.text = "Players (max 2):"
+
+
+func _on_player_button_pressed() -> void:
+	players_list.clear()
+	players_list.add_item("You")
+	player_button.disabled = true

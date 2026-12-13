@@ -21,6 +21,8 @@ func _ready() -> void:
 	$HealthBar.value = health
 	$HealthBar.visible = false
 	
+	monitorable = false
+	
 	if object.selectable:
 		add_to_group("Selectable", true)
 
@@ -112,6 +114,7 @@ func _on_placed(cells: Array[Vector2i]) -> void:
 	targeted.connect(targeted_func)
 
 	monitoring = false
+	monitorable = true
 	modulate = Color.WHITE
 	$HealthBar.visible = true
 

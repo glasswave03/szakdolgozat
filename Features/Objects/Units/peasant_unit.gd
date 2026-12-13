@@ -12,6 +12,7 @@ var current_gold: int = 0
 
 func _ready() -> void:
 	super()
+	target = get_nearest_gold_mine()
 
 
 func _process(delta: float) -> void:
@@ -111,10 +112,27 @@ func deposit_gold() -> void:
 
 func go_to_goldmine() -> void:
 	if assigned_goldmine != null and assigned_goldmine.is_depleted:
-		assigned_goldmine = null
-		target = null
-	else:
-		target = assigned_goldmine
+		assigned_goldmine = get_nearest_gold_mine()
+	
+	target = assigned_goldmine
+
+
+func get_nearest_gold_mine() -> GoldMine:
+	var closest: BaseObject = null
+	var closest_distance: float = INF
+	var mines := Global.game_manager.match_controller.map_controller.map.mines.get_children()
+	for node: Node in mines:
+		if not node is GoldMine:
+			continue
+		
+		var gold_mine := node as GoldMine
+		var distance := global_position.distance_squared_to(gold_mine.global_position)
+		
+		if distance < closest_distance:
+			closest = gold_mine
+			closest_distance = distance
+	
+	return closest
 
 
 static func create_unit() -> PeasantUnit:

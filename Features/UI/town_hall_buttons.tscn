@@ -10,4 +10,5 @@ text = "Spawn peasant"
 
 [node name="DestroyButton" type="Button" parent="." unique_id=263493813]
 layout_mode = 2
+tooltip_text = "Destroys town hall. If you don't have enough gold, you will get stuck and lose."
 text = "Destroy"

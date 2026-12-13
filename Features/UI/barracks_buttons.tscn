@@ -17,5 +17,5 @@ text = "Spawn archer"
 
 [node name="DestroyButton" type="Button" parent="." unique_id=748885872]
 layout_mode = 2
-tooltip_text = "What do you think it does?"
+tooltip_text = "Destroys building"
 text = "Destroy"

@@ -48,6 +48,7 @@ Collect gold, build a barracks to train units and crush your enemies!"
 [node name="Hotkeys" type="Label" parent="VBoxContainer" unique_id=1349088365]
 layout_mode = 2
 text = "Hotkeys: 
+Arrow keys to move the camera
 Ctrl + 0-9 makes groups with selected units
 W: Barracks building 200 gold
 E: House building 100 gold

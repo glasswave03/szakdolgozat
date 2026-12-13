@@ -44,6 +44,7 @@ func setup(cell_pos: Vector2i, map_controller: MapController, player: Player) ->
 		team = player.team
 		owner_player = player
 		increment_player_stat()
+		$TeamColor.color = owner_player.get_color()
 	
 	current_cell = cell_pos
 	is_set_up = true

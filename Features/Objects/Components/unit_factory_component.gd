@@ -61,12 +61,12 @@ func queue_unit(type: String) -> bool:
 	if not player.can_afford(unit):
 		unit.queue_free()
 		return false
-
+	
 	player.pay_for(unit)
-
+	
 	spawn_queue.push_back(unit)
 	print("queued ", type)
-
+	
 	if timer.is_stopped():
 		start_timer()
 	return true

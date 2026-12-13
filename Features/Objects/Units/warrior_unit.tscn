@@ -130,6 +130,19 @@ autoplay = "idle"
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=130839417]
 shape = SubResource("RectangleShape2D_8c242")
 
+[node name="TeamColor" type="ColorRect" parent="." unique_id=172321421]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11.0
+offset_top = 17.0
+offset_right = 11.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1305388645]
 anchors_preset = 5
 anchor_left = 0.5

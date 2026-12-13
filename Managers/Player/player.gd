@@ -18,6 +18,20 @@ func get_stats_string() -> String:
 	str(units) + " units, " + str(population) + "/" + str(max_population) + ", " + str(gold) + " gold."
 
 
+func get_color() -> Color:
+	match team:
+		1:
+			return Color.BLUE
+		2:
+			return Color.DARK_RED
+		3:
+			return Color.DARK_GREEN
+		4:
+			return Color.YELLOW
+		_:
+			return Color.GRAY
+
+
 func lose() -> void:
 	if units == 0 and buildings == 0:
 		lost.emit(self)

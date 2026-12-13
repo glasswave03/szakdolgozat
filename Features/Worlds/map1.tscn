@@ -69,10 +69,10 @@ tile_map_data = PackedByteArray("AADr//X/AAAAAAAAAADr//b/AAAAAAAAAADr//f/AAAAAAA
 tile_set = SubResource("TileSet_18ja4")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=482120012]
-limit_left = -2048
-limit_top = -2048
-limit_right = 2048
-limit_bottom = 2148
+limit_left = -3008
+limit_top = -2588
+limit_right = 3008
+limit_bottom = 2588
 
 [node name="Mines" type="Node2D" parent="." unique_id=226207482]
 

@@ -114,7 +114,7 @@ func assign_workers_to_gold() -> void:
 				peasant.target = town_hall
 				continue
 
-		peasant.target = get_nearest_gold_mine(peasant.global_position)
+		peasant.target = peasant.get_nearest_gold_mine()
 
 
 func build_barracks() -> void:
@@ -299,15 +299,6 @@ func get_nearest_town_hall(position: Vector2) -> TownHallBuilding:
 		func(object: BaseObject) -> bool:
 			return object is TownHallBuilding and object.owner_player == player
 	) as TownHallBuilding
-
-
-func get_nearest_gold_mine(position: Vector2) -> GoldMine:
-	return _get_nearest_object(
-		map_controller.map.mines.get_children(),
-		position,
-		func(object: BaseObject) -> bool:
-			return object is GoldMine and not (object as GoldMine).is_depleted
-	) as GoldMine
 
 
 func get_nearest_enemy_unit(ai_only: bool = false) -> BaseUnit:
